@@ -43,6 +43,19 @@ nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-en
 nav a{padding:10px 12px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;color:var(--ink)}
 nav a:hover{background:var(--chip)}
 nav a.cta{background:var(--navy);color:var(--navy-ink)}
+.menu-wrap{position:relative}
+.menu-button{display:inline-flex;align-items:center;gap:6px;padding:10px 12px;border:0;border-radius:999px;
+  background:transparent;color:var(--ink);font-weight:600;font-size:.92rem}
+.menu-button:hover,.menu-button[aria-expanded="true"]{background:var(--chip)}
+.menu-button span{display:inline-block;transition:transform .18s ease}
+.menu-button[aria-expanded="true"] span{transform:rotate(180deg)}
+.menu-panel{position:absolute;top:calc(100% + 10px);right:0;z-index:30;width:min(300px,calc(100vw - 40px));
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:10px}
+.menu-panel[hidden]{display:none}
+.menu-panel p{margin:4px 10px 8px;color:var(--muted);font-size:.85rem;font-weight:700}
+.menu-panel a{display:flex;align-items:center;gap:12px;min-height:44px;padding:10px;border-radius:10px}
+.menu-panel a span{font-family:"IBM Plex Mono",monospace;color:var(--muted);font-size:.8rem}
+@media (prefers-reduced-motion: reduce){ .menu-button span{transition:none} }
 
 /* hero da pagina inicial */
 .hero{padding-block:52px 40px;display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:center}
@@ -195,7 +208,10 @@ footer.site{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut
   .clube .btn{justify-self:start}
   .featured .actions{justify-content:flex-start}
   .brand{display:none}
-  nav a{padding:10px 8px;font-size:.88rem}
+  .bar{position:relative}
+  .menu-wrap{position:static}
+  .menu-panel{top:calc(100% + 8px);left:0;right:0;width:auto}
+  nav a,.menu-button{padding:10px 8px;font-size:.88rem}
   .dir-row{grid-template-columns:40px 1fr 26px;gap:12px}
   .dir-row .tag{display:none}
 }
@@ -209,7 +225,17 @@ footer.site{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut
     <a class="brand" href="#/">Engenharia de Processos Descomplicada<small>Vídeos voltados à área da engenharia de processos</small></a>
     <nav aria-label="Seções">
       <a href="#/">Início</a>
-      <a href="#/destilacao">Destilação</a>
+      <div class="menu-wrap" id="menuWrap">
+        <button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="menuPanel" aria-haspopup="true">Menu <span aria-hidden="true">▾</span></button>
+        <div class="menu-panel" id="menuPanel" hidden>
+          <p>Temas</p>
+          <a href="#/destilacao"><span>01</span>Destilação</a>
+          <a href="#/psicrometria"><span>02</span>Psicrometria</a>
+          <a href="#/extracao"><span>03</span>Extração líquido-líquido</a>
+          <a href="#/trocadores"><span>04</span>Trocadores de calor</a>
+          <a href="#/evaporacao"><span>05</span>Evaporação</a>
+        </div>
+      </div>
       <a class="cta" href="https://m.youtube.com/c/EngenhariadeProcessosdescomplicada" target="_blank" rel="noopener">YouTube @CanalEPD</a>
     </nav>
   </div>
@@ -553,6 +579,31 @@ function drawMT(R){
 }
 var slider=document.getElementById("reflux");
 slider.addEventListener("input",function(){ drawMT(parseFloat(slider.value)); });
+
+/* menu de temas do topo */
+var menuWrap = document.getElementById("menuWrap");
+var menuButton = document.getElementById("menuButton");
+var menuPanel = document.getElementById("menuPanel");
+function setMenu(open){
+  menuPanel.hidden = !open;
+  menuButton.setAttribute("aria-expanded", open ? "true" : "false");
+}
+menuButton.addEventListener("click", function(){
+  setMenu(menuPanel.hidden);
+});
+menuPanel.addEventListener("click", function(event){
+  if (event.target.closest("a")) setMenu(false);
+});
+document.addEventListener("click", function(event){
+  if (!menuWrap.contains(event.target)) setMenu(false);
+});
+document.addEventListener("keydown", function(event){
+  if (event.key === "Escape" && !menuPanel.hidden) {
+    setMenu(false);
+    menuButton.focus();
+  }
+});
+window.addEventListener("hashchange", function(){ setMenu(false); });
 
 window.addEventListener("hashchange", route);
 route();
