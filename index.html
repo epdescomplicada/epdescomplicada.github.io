@@ -146,6 +146,25 @@ section{padding-block:36px}
   .rel{grid-template-columns:1fr;gap:10px}
   .rel .eq-block{font-size:.94rem;padding:12px 6px}
 }
+/* metodo da media logaritmica e fator de correcao F */
+.lmtd{padding-block:26px 6px}
+.lmtd .sec-head{margin-bottom:18px}
+.lmtd sub{font-size:.68em}
+.lmtd-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:14px;align-items:stretch}
+.lmtd-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+.lmtd-card h3{font-size:1.05rem;margin-bottom:10px}
+.lmtd-card p{margin:12px 0 0;color:var(--muted);font-size:.95rem}
+.lmtd-card p b{color:var(--ink)}
+.hx-figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px}
+.hx-figure figcaption{color:var(--muted);font-size:.9rem;margin-top:8px}
+.hx-svg{width:100%;height:auto;display:block}
+.hx-svg text{font-family:"Public Sans",system-ui,sans-serif;font-size:23px;font-weight:700}
+.hx-svg .svg-sub{font-size:15px;font-weight:700}
+.hx-svg .hot{fill:var(--red)}
+.hx-svg .cold{fill:var(--green)}
+@media (max-width:820px){
+  .lmtd-grid{grid-template-columns:1fr}
+}
 .nextprev{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;
   border-top:2px solid var(--ink);margin-top:34px;padding-block:20px 8px}
 .nextprev a{text-decoration:none;font-weight:700;padding:10px 2px}
@@ -490,6 +509,68 @@ var TEMAS = [
     detalhe:"Do balanço de energia ao cálculo da área: diferença de temperatura média logarítmica, fatores de correção e os problemas resolvidos da playlist.",
     passos:["Balanço de energia no trocador","Média logarítmica de temperatura","Método da efetividade-NUT","Problemas resolvidos"],
     extra: `
+      <div class="lmtd">
+        <div class="sec-head">
+          <h2>Método da média logarítmica</h2>
+          <p>A média logarítmica é calculada como se o trocador fosse em contracorrente puro, a partir das diferenças de temperatura nas duas extremidades.</p>
+        </div>
+        <div class="lmtd-grid">
+          <div class="lmtd-card">
+            <h3>Com mais passes, entra o fator de correção <i>F</i></h3>
+            <div class="eq-block">Δ<i>T</i><sub>ml</sub> = <span class="frac"><span>Δ<i>T</i><sub>1</sub> − Δ<i>T</i><sub>2</sub></span><span>ln(Δ<i>T</i><sub>1</sub>/Δ<i>T</i><sub>2</sub>)</span></span></div>
+            <div class="eq-block">Δ<i>T</i><sub>1</sub> = <i>T</i><sub>q,ent</sub> − <i>T</i><sub>f,sai</sub> &nbsp;·&nbsp; Δ<i>T</i><sub>2</sub> = <i>T</i><sub>q,sai</sub> − <i>T</i><sub>f,ent</sub></div>
+            <p>Num trocador com mais de um passe, parte do escoamento fica em paralelo e parte em contracorrente. A diferença média de temperatura efetiva fica menor que a da contracorrente pura, e a média logarítmica precisa ser corrigida pelo <b>fator de correção <i>F</i></b>:</p>
+            <div class="eq-block" style="margin-top:12px"><i>q</i> = <i>U</i>·<i>A</i>·<i>F</i>·Δ<i>T</i><sub>ml</sub></div>
+            <p>O fator <i>F</i> é <b>menor ou igual a 1</b>. Vale 1 na contracorrente pura e fica abaixo de 1 conforme o arranjo se afasta dela. O valor de <i>F</i> depende das temperaturas de entrada e saída das duas correntes e da configuração de passes, e é obtido de gráficos ou correlações próprios de cada configuração.</p>
+          </div>
+          <figure class="hx-figure">
+            <svg class="hx-svg" viewBox="0 0 680 395" role="img" aria-label="Esquema de trocador casco e tubos com 1 passe no casco e 2 passes nos tubos. A corrente quente entra pelo bocal superior do casco e sai pelo bocal inferior. A corrente fria entra pelo cabeçote inferior, atravessa os tubos inferiores, retorna pelo cabeçote da direita, volta pelos tubos superiores e sai pelo cabeçote superior, separado pela divisória.">
+              <defs>
+                <marker id="arrHot" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--red)"/></marker>
+                <marker id="arrCold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--green)"/></marker>
+              </defs>
+              <!-- bocais -->
+              <rect x="485" y="52" width="30" height="58" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"/>
+              <rect x="200" y="290" width="30" height="48" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"/>
+              <rect x="60" y="132" width="55" height="28" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"/>
+              <rect x="60" y="240" width="55" height="28" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"/>
+              <!-- casco e cabecotes -->
+              <rect x="175" y="110" width="345" height="180" fill="color-mix(in srgb,var(--red) 7%,var(--surface))" stroke="var(--ink)" stroke-width="3"/>
+              <path d="M175 110 L140 110 A30 90 0 0 0 140 290 L175 290 Z" fill="color-mix(in srgb,var(--green) 9%,var(--surface))" stroke="var(--ink)" stroke-width="3"/>
+              <path d="M520 110 L555 110 A30 90 0 0 1 555 290 L520 290 Z" fill="color-mix(in srgb,var(--green) 9%,var(--surface))" stroke="var(--ink)" stroke-width="3"/>
+              <!-- divisoria no cabecote esquerdo -->
+              <line x1="118" y1="200" x2="175" y2="200" stroke="var(--ink)" stroke-width="7"/>
+              <!-- chicanas segmentais do casco -->
+              <line x1="255" y1="110" x2="255" y2="232" stroke="var(--ink)" stroke-width="6" opacity=".65"/>
+              <line x1="345" y1="168" x2="345" y2="290" stroke="var(--ink)" stroke-width="6" opacity=".65"/>
+              <line x1="435" y1="110" x2="435" y2="232" stroke="var(--ink)" stroke-width="6" opacity=".65"/>
+              <!-- tubos: ida embaixo, volta em cima -->
+              <g stroke="var(--green)" stroke-width="7" opacity=".55" stroke-linecap="round">
+                <line x1="175" y1="128" x2="520" y2="128"/><line x1="175" y1="153" x2="520" y2="153"/><line x1="175" y1="178" x2="520" y2="178"/>
+                <line x1="175" y1="222" x2="520" y2="222"/><line x1="175" y1="247" x2="520" y2="247"/><line x1="175" y1="272" x2="520" y2="272"/>
+              </g>
+              <!-- corrente fria nos tubos -->
+              <line x1="70" y1="254" x2="104" y2="254" stroke="var(--green)" stroke-width="4" marker-end="url(#arrCold)"/>
+              <line x1="300" y1="234" x2="362" y2="234" stroke="var(--green)" stroke-width="4" marker-end="url(#arrCold)"/>
+              <path d="M532 247 C562 247 562 153 534 153" fill="none" stroke="var(--green)" stroke-width="4" marker-end="url(#arrCold)"/>
+              <line x1="362" y1="165" x2="300" y2="165" stroke="var(--green)" stroke-width="4" marker-end="url(#arrCold)"/>
+              <line x1="104" y1="146" x2="70" y2="146" stroke="var(--green)" stroke-width="4" marker-end="url(#arrCold)"/>
+              <!-- corrente quente no casco, contornando as chicanas -->
+              <line x1="500" y1="58" x2="500" y2="98" stroke="var(--red)" stroke-width="4" marker-end="url(#arrHot)"/>
+              <line x1="500" y1="128" x2="500" y2="172" stroke="var(--red)" stroke-width="4" marker-end="url(#arrHot)"/>
+              <line x1="390" y1="262" x2="390" y2="214" stroke="var(--red)" stroke-width="4" marker-end="url(#arrHot)"/>
+              <line x1="300" y1="140" x2="300" y2="188" stroke="var(--red)" stroke-width="4" marker-end="url(#arrHot)"/>
+              <line x1="215" y1="248" x2="215" y2="326" stroke="var(--red)" stroke-width="4" marker-end="url(#arrHot)"/>
+              <!-- rotulos com subindices -->
+              <text class="hot" x="500" y="38" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan class="svg-sub" dy="5">q,ent</tspan></text>
+              <text class="hot" x="215" y="372" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan class="svg-sub" dy="5">q,sai</tspan></text>
+              <text class="cold" x="62" y="116" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan class="svg-sub" dy="5">f,sai</tspan></text>
+              <text class="cold" x="62" y="302" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan class="svg-sub" dy="5">f,ent</tspan></text>
+            </svg>
+            <figcaption>Trocador casco e tubos com 1 passe no casco e 2 passes nos tubos. A corrente quente escoa pelo casco, contornando as chicanas. A corrente fria entra no cabeçote inferior, atravessa os tubos de ida, retorna no cabeçote da direita e volta pelos tubos superiores. A linha horizontal no cabeçote da esquerda é a divisória que separa a entrada da saída dos tubos. É esse arranjo, parte em paralelo e parte em contracorrente, que pede a correção <i>F</i>.</figcaption>
+          </figure>
+        </div>
+      </div>
       <div class="ntu">
         <div class="sec-head">
           <h2>Método da efetividade-NUT</h2>
