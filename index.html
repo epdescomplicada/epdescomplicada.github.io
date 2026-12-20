@@ -128,6 +128,7 @@ section{padding-block:36px}
 .eq-block{background:var(--chip);border-radius:12px;padding:14px 10px;text-align:center;
   font-size:1.08rem;line-height:1.5}
 .eq-block + .eq-block{margin-top:10px}
+.eq-stack{display:inline-grid;gap:6px;text-align:left}
 .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .16em}
 .frac>span{padding:0 .38em;line-height:1.3;white-space:nowrap}
 .frac>span:first-child{border-bottom:1.5px solid currentColor}
@@ -505,7 +506,7 @@ var TEMAS = [
     passos:["Diagramas ternários e curva binodal","Linhas de amarração","Problemas resolvidos de extração"] },
   { id:"trocadores", n:"04", nome:"Trocadores de calor", tag:"Problemas resolvidos",
     resumo:"Balanço de energia, média logarítmica e dimensionamento.",
-    eq:"q = U·A·ΔTₘₗ",
+    eq:"q = U A ΔTₘₗ",
     detalhe:"Do balanço de energia ao cálculo da área: diferença de temperatura média logarítmica, fatores de correção e os problemas resolvidos da playlist.",
     passos:["Balanço de energia no trocador","Média logarítmica de temperatura","Método da efetividade-NUT","Problemas resolvidos"],
     extra: `
@@ -518,9 +519,9 @@ var TEMAS = [
           <div class="lmtd-card">
             <h3>Com mais passes, entra o fator de correção <i>F</i></h3>
             <div class="eq-block">Δ<i>T</i><sub>ml</sub> = <span class="frac"><span>Δ<i>T</i><sub>1</sub> − Δ<i>T</i><sub>2</sub></span><span>ln(Δ<i>T</i><sub>1</sub>/Δ<i>T</i><sub>2</sub>)</span></span></div>
-            <div class="eq-block">Δ<i>T</i><sub>1</sub> = <i>T</i><sub>q,ent</sub> − <i>T</i><sub>f,sai</sub> &nbsp;·&nbsp; Δ<i>T</i><sub>2</sub> = <i>T</i><sub>q,sai</sub> − <i>T</i><sub>f,ent</sub></div>
+            <div class="eq-block"><span class="eq-stack"><span>Δ<i>T</i><sub>1</sub> = <i>T</i><sub>q,ent</sub> − <i>T</i><sub>f,sai</sub></span><span>Δ<i>T</i><sub>2</sub> = <i>T</i><sub>q,sai</sub> − <i>T</i><sub>f,ent</sub></span></span></div>
             <p>Num trocador com mais de um passe, parte do escoamento fica em paralelo e parte em contracorrente. A diferença média de temperatura efetiva fica menor que a da contracorrente pura, e a média logarítmica precisa ser corrigida pelo <b>fator de correção <i>F</i></b>:</p>
-            <div class="eq-block" style="margin-top:12px"><i>q</i> = <i>U</i>·<i>A</i>·<i>F</i>·Δ<i>T</i><sub>ml</sub></div>
+            <div class="eq-block" style="margin-top:12px"><i>q</i> = <i>U</i> <i>A</i> <i>F</i> Δ<i>T</i><sub>ml</sub></div>
             <p>O fator <i>F</i> é <b>menor ou igual a 1</b>. Vale 1 na contracorrente pura e fica abaixo de 1 conforme o arranjo se afasta dela. O valor de <i>F</i> depende das temperaturas de entrada e saída das duas correntes e da configuração de passes, e é obtido de gráficos ou correlações próprios de cada configuração.</p>
           </div>
           <figure class="hx-figure">
@@ -580,7 +581,7 @@ var TEMAS = [
           <div class="ntu-card">
             <h3>Efetividade</h3>
             <div class="eq-block"><i>ε</i> = <span class="frac"><span><i>q</i></span><span><i>q</i><sub>máx</sub></span></span></div>
-            <div class="eq-block"><i>q</i><sub>máx</sub> = <i>C</i><sub>mín</sub> · (<i>T</i><sub>q,ent</sub> − <i>T</i><sub>f,ent</sub>)</div>
+            <div class="eq-block"><i>q</i><sub>máx</sub> = <i>C</i><sub>mín</sub> (<i>T</i><sub>q,ent</sub> − <i>T</i><sub>f,ent</sub>)</div>
             <p><i>T</i><sub>q,ent</sub> é a temperatura de entrada do fluido quente e <i>T</i><sub>f,ent</sub>, a do fluido frio. A efetividade fica entre 0 e 1.</p>
           </div>
           <div class="ntu-card">
@@ -591,14 +592,14 @@ var TEMAS = [
           <div class="ntu-card">
             <h3>Razão de capacidades</h3>
             <div class="eq-block"><i>C</i><sub>r</sub> = <span class="frac"><span><i>C</i><sub>mín</sub></span><span><i>C</i><sub>máx</sub></span></span></div>
-            <p>Para cada fluido, <i>C</i> = <i>ṁ</i> · <i>c</i><sub>p</sub>. <i>C</i><sub>mín</sub> é o menor dos dois valores e <i>C</i><sub>máx</sub>, o maior. Por isso, <i>C</i><sub>r</sub> fica entre 0 e 1.</p>
+            <p>Para cada fluido, <i>C</i> = <i>ṁ</i> <i>c</i><sub>p</sub>. <i>C</i><sub>mín</sub> é o menor dos dois valores e <i>C</i><sub>máx</sub>, o maior. Por isso, <i>C</i><sub>r</sub> fica entre 0 e 1.</p>
           </div>
         </div>
         <div class="ntu-rels">
           <h3>A efetividade em função do NUT e de <i>C</i><sub>r</sub></h3>
           <div class="rel">
             <div><b>Contracorrente</b><span>Os fluidos entram por lados opostos. Vale para <i>C</i><sub>r</sub> &lt; 1.</span></div>
-            <div class="eq-block"><i>ε</i> = <span class="frac"><span>1 − exp[−NUT(1 − <i>C</i><sub>r</sub>)]</span><span>1 − <i>C</i><sub>r</sub> · exp[−NUT(1 − <i>C</i><sub>r</sub>)]</span></span></div>
+            <div class="eq-block"><i>ε</i> = <span class="frac"><span>1 − exp[−NUT(1 − <i>C</i><sub>r</sub>)]</span><span>1 − <i>C</i><sub>r</sub> exp[−NUT(1 − <i>C</i><sub>r</sub>)]</span></span></div>
           </div>
           <div class="rel">
             <div><b>Contracorrente com <i>C</i><sub>r</sub> = 1</b><span>Os dois fluidos têm a mesma capacidade térmica.</span></div>
@@ -613,7 +614,7 @@ var TEMAS = [
             <div class="eq-block"><i>ε</i> = 1 − exp(−NUT)</div>
           </div>
         </div>
-        <p class="ntu-note">Com a efetividade calculada, a taxa de calor sai direto: <i>q</i> = <i>ε</i> · <i>C</i><sub>mín</sub> · (<i>T</i><sub>q,ent</sub> − <i>T</i><sub>f,ent</sub>). Depois, o balanço de energia em cada fluido dá as temperaturas de saída.</p>
+        <p class="ntu-note">Com a efetividade calculada, a taxa de calor sai direto: <i>q</i> = <i>ε</i> <i>C</i><sub>mín</sub> (<i>T</i><sub>q,ent</sub> − <i>T</i><sub>f,ent</sub>). Depois, o balanço de energia em cada fluido dá as temperaturas de saída.</p>
       </div>` },
   { id:"evaporacao", n:"05", nome:"Evaporação", tag:"Problemas resolvidos",
     resumo:"Evaporadores de simples e múltiplo efeito, balanços de massa e energia.",
