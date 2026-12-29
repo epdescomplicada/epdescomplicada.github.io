@@ -675,6 +675,7 @@
             var xbmacthi = parseFloat(document.getElementById("xbmacthi").value);
             var MurEffMT = parseFloat(document.getElementById("MurEff").value);
 
+            var qOriginal = qmacthi;
             if (qmacthi == 1) { qmacthi = qmacthi + 0.0001; }
             //mass balance
             var B = Fmacthi * (zfmacthi - xdmacthi) / (xbmacthi - xdmacthi);
@@ -804,24 +805,21 @@
             pratos = iteracao_retif + iteracao_esgot + perc - 1;
             var prato_alim = iteracao_retif + 1;
 
-            var coefs_rectif = []; var coefs_stripp = []; var coefs_q = [];
-            coefs_rectif.push([coef_retif_b]); coefs_rectif.push([coef_retif_ax]);
-            coefs_stripp.push([coef_esgot_b]); coefs_stripp.push([coef_esgot_ax]);
-            coefs_q.push([coef_lin_q_b]); coefs_q.push([coef_lin_q_ax]);
-            var solutionrectif = []; var solutionstripp = []; var solutionq = [];
-            for (var j = 1; j >= 0; j--) {
-                if (coefs_rectif[j] > 0) { solutionrectif = solutionrectif + ' + ' + coefs_rectif[j] + ' * <strong>x<sup>' + (j) + '</sup></strong>'; }
-                else if (coefs_rectif[j] < 0) { solutionrectif = solutionrectif + ' ' + coefs_rectif[j] + ' * <strong>x<sup>' + (j) + '</sup></strong>'; }
+            function formatLine(slope, intercept) {
+                var sign = intercept >= 0 ? ' + ' : ' - ';
+                return '<em>y</em> = ' + slope.toFixed(3).replace('.', ',') + ' <em>x</em>' + sign + Math.abs(intercept).toFixed(3).replace('.', ',');
             }
-            for (var j = 1; j >= 0; j--) {
-                if (coefs_stripp[j] > 0) { solutionstripp = solutionstripp + ' + ' + coefs_stripp[j] + ' * <strong>x<sup>' + (j) + '</sup></strong>'; }
-                else if (coefs_stripp[j] < 0) { solutionstripp = solutionstripp + ' ' + coefs_stripp[j] + ' * <strong>x<sup>' + (j) + '</sup></strong>'; }
+            var equationRectif = formatLine(coef_retif_ax, coef_retif_b);
+            var equationStripp = formatLine(coef_esgot_ax, coef_esgot_b);
+            var equationQ;
+            if (qOriginal == 1) {
+                equationQ = '<em>x</em> = ' + zfmacthi.toFixed(3).replace('.', ',') + ' (reta vertical, coeficiente angular = ∞)';
+            } else if (qOriginal == 0) {
+                equationQ = '<em>y</em> = ' + zfmacthi.toFixed(3).replace('.', ',') + ' (reta horizontal, coeficiente angular = 0)';
+            } else {
+                equationQ = formatLine(coef_lin_q_ax, coef_lin_q_b);
             }
-            for (var j = 1; j >= 0; j--) {
-                if (coefs_q[j] > 0) { solutionq = solutionq + ' + ' + coefs_q[j] + ' * <strong>x<sup>' + (j) + '</sup></strong>'; }
-                else if (coefs_q[j] < 0) { solutionq = solutionq + ' ' + coefs_q[j] + ' * <strong>x<sup>' + (j) + '</sup></strong>'; }
-            }
-            document.getElementById('resultsMTDiv').innerHTML = '<strong>Results (McCabe-Thiele): </strong><br><br>' + 'Rectifying Section: ' + solutionrectif + '<br><br>' + 'Stripping Section: ' + solutionstripp + '<br><br>' + 'q-line: ' + solutionq + '<br><br>' + 'Number of stages: ' + pratos + '<br>Feed stage: ' + prato_alim + '<br>Rmin: ' + Rmin + '<br>Mass balance [kmol/h]: ' + 'F = ' + Fmacthi + ', B = ' + B + ', D = ' + D;
+            document.getElementById('resultsMTDiv').innerHTML = '<strong>Results (McCabe-Thiele): </strong><br><br>' + 'Rectifying operating line: ' + equationRectif + '<br><br>' + 'Stripping operating line: ' + equationStripp + '<br><br>' + 'q-line: ' + equationQ + '<br><br>' + 'Number of stages: ' + pratos.toFixed(2).replace('.', ',') + '<br>Feed stage: ' + prato_alim + '<br>Rmin: ' + Rmin.toFixed(3).replace('.', ',') + '<br>Mass balance [kmol/h]: ' + 'F = ' + Fmacthi + ', B = ' + B.toFixed(2).replace('.', ',') + ', D = ' + D.toFixed(2).replace('.', ',');
             plot(vet_xeq, vet_yeq, 'Equilibrium data', 'markers', x_retas, y_retas, 'McCabe-Thiele stages', 'lines', [0, 1], [0, 1], 'Reference line', 'lines', x_lin_q, y_lin_q, 'q-line (feed)', 'lines', x_lin_retif, y_lin_retif, 'Rectfication Section', 'lines', x_lin_esgot, y_lin_esgot, 'Stripping Section', 'lines', [xbmacthi, xbmacthi], [xbmacthi, y_retas[y_retas.length - 1]], '', 'lines', 'plotMTDiv', 'McCabe-Thiele method', 'xA', 'yA');
         }
 
