@@ -874,5 +874,18 @@ route();
  window.addEventListener('hashchange',function(){setTimeout(apply,80);}); setTimeout(apply,80);
  new MutationObserver(function(){setTimeout(apply,30);}).observe(document.body,{childList:true,subtree:true});
 })();
+</script><script>
+(function(){
+ function setup(root){
+  if(!root||root.dataset.mldtReady) return; root.dataset.mldtReady='1';
+  var heads=[].slice.call(root.querySelectorAll('h3[id^="mldt-"]'));
+  var groups=heads.map(function(h){var d=document.createElement('div');d.className='mldt-panel';d.id=h.id+'-panel';h.parentNode.insertBefore(d,h);var n=h;while(n&&!(n.tagName==='H3'&&n!==h)){var nx=n.nextSibling;d.appendChild(n);n=nx;}return d;});
+  function show(id){groups.forEach(function(g){g.style.display=(g.id===id+'-panel')?'':'none';});}
+  root.querySelectorAll('nav a[href^="#mldt-"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();show(a.getAttribute('href').slice(1));});});
+  show('mldt-1');
+ }
+ function scan(){document.querySelectorAll('.mldt').forEach(setup);}
+ new MutationObserver(scan).observe(document.body,{childList:true,subtree:true}); scan();
+})();
 </script></body>
 </html>
