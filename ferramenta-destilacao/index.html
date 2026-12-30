@@ -1042,7 +1042,7 @@
                 if (poly_HV[j] > 0) { polhv = polhv + ' + ' + poly_HV[j] + ' * <strong>x<sup>' + (poly_HV.length - j - 1) + '</sup></strong>'; }
                 else if (poly_HV[j] < 0) { polhv = polhv + ' ' + poly_HV[j] + ' * <strong>x<sup>' + (poly_HV.length - j - 1) + '</sup></strong>'; }
             }
-            document.getElementById('resultsPSDiv').innerHTML = '<strong>Results (Ponchon-Savarit): </strong><br><br>' + 'Liquid enthalpy curve adjusted: <br>' + polhl + '<br><br>Vapor enthalpy curve adjusted: <br>' + polhv + '<br><br>Number of stages: ' + iteration + '<br>Feed stage: ' + (iteration_retif + 1) + '<br>Rmin: ' + Rmin_ponsav + '<br>Mass balance [kmol/h]: ' + 'F = ' + Fponsav + ', B = ' + Bfundo + ', D = ' + Dtopo + '<br>Energy balance:<br>' + 'Feed = ' + hF + ' kJ/kmol , Qr (reboiler duty) = ' + Qr + ' kW , Qc (condenser duty) = ' + Qc + ' kW';
+            document.getElementById('resultsPSDiv').innerHTML = '<strong>Results (Ponchon-Savarit): </strong><br><br>' + 'Liquid enthalpy curve adjusted: <br>' + polhl + '<br><br>Vapor enthalpy curve adjusted: <br>' + polhv + '<br><br>Number of stages: ' + iteration + '<br>Feed stage: ' + (iteration_retif + 1) + '<br>Rmin: ' + Rmin_ponsav + '<br>Mass balance [kmol/h]: ' + 'F = ' + Fponsav + ', B = ' + Bfundo + ', D = ' + Dtopo + '<br>Energy balance:<br>' + 'Feed = ' + hF + ' kJ/kmol , Qr (reboiler duty) = ' + (Qr / 3600).toFixed(1) + ' kW , Qc (condenser duty) = ' + (Qc / 3600).toFixed(1) + ' kW';
         }
 
 
