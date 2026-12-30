@@ -1,8 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  
-<script data-goatcounter="https://epdescomplicada.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script> <meta charset="utf-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
@@ -278,6 +277,8 @@ footer.site{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut
   .dir-row{grid-template-columns:40px 1fr 26px;gap:12px}
   .dir-row .tag{display:none}
 }
+
+.mldt h3{margin:22px 0 8px}.mldt p{color:var(--muted);line-height:1.55}.mldt table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.95rem}.mldt th,.mldt td{border:1px solid var(--line);padding:8px;text-align:left}.mldt .refs{font-size:.88rem;border-left:3px solid var(--line);padding-left:12px;margin:14px 0}.mldt .warn{background:var(--chip);border-radius:12px;padding:12px 14px}
 </style>
 </head>
 <body>
@@ -401,7 +402,7 @@ footer.site{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut
       <nav class="subnav" aria-label="Nesta página">
         <a href="#/destilacao/metodos">Métodos de cálculo</a>
         <a href="#/destilacao/diagrama">Diagrama interativo</a>
-        <a href="#/destilacao/ferramenta">Ferramenta de cálculo</a>
+        <a href="#/destilacao/ferramenta">Ferramenta de destilação binária</a>
         <a href="#/destilacao/internos">Pratos ou recheio?</a>
       </nav>
     </div>
@@ -511,74 +512,99 @@ var TEMAS = [
     detalhe:"Como ler o diagrama ternário, traçar linhas de amarração e contar estágios de extração em contracorrente, na ordem dos vídeos do canal.",
     passos:["Diagramas ternários e curva binodal","Linhas de amarração","Problemas resolvidos de extração"] },
   { id:"trocadores", n:"04", nome:"Trocadores de calor", tag:"Problemas resolvidos",
-    resumo:"Balanço de energia, média logarítmica e dimensionamento.",
+    resumo:"Média logarítmica e dimensionamento.",
     eq:"q = U A ΔTₘₗ",
     detalhe:"Do balanço de energia ao cálculo da área: diferença de temperatura média logarítmica, fatores de correção e os problemas resolvidos da playlist.",
-    passos:["Balanço de energia no trocador","Média logarítmica de temperatura","Método da efetividade-NUT","Problemas resolvidos"],
+    passos:["Média logarítmica de temperatura","Método da efetividade-NUT","Problemas resolvidos"],
     extra: `
-      <div class="lmtd">
-        <div class="sec-head">
-          <h2>Método da média logarítmica</h2>
-          <p>A média logarítmica é calculada como se o trocador fosse em contracorrente puro, a partir das diferenças de temperatura nas duas extremidades.</p>
-        </div>
-        <div class="lmtd-grid">
-          <div class="lmtd-card">
-            <h3>Com mais passes, entra o fator de correção <i>F</i></h3>
-            <div class="eq-block">Δ<i>T</i><sub>ml</sub> = <span class="frac"><span>Δ<i>T</i><sub>1</sub> − Δ<i>T</i><sub>2</sub></span><span>ln(Δ<i>T</i><sub>1</sub>/Δ<i>T</i><sub>2</sub>)</span></span></div>
-            <div class="eq-block"><span class="eq-stack"><span>Δ<i>T</i><sub>1</sub> = <i>T</i><sub>q,ent</sub> − <i>T</i><sub>f,sai</sub></span><span>Δ<i>T</i><sub>2</sub> = <i>T</i><sub>q,sai</sub> − <i>T</i><sub>f,ent</sub></span></span></div>
-            <p>Num trocador com mais de um passe, parte do escoamento fica em paralelo e parte em contracorrente. A diferença média de temperatura efetiva fica menor que a da contracorrente pura, e a média logarítmica precisa ser corrigida pelo <b>fator de correção <i>F</i></b>:</p>
-            <div class="eq-block" style="margin-top:12px"><i>q</i> = <i>U</i> <i>A</i> <i>F</i> Δ<i>T</i><sub>ml</sub></div>
-            <p>O fator <i>F</i> é <b>menor ou igual a 1</b>. Vale 1 na contracorrente pura e fica abaixo de 1 conforme o arranjo se afasta dela. O valor de <i>F</i> depende das temperaturas de entrada e saída das duas correntes e da configuração de passes, e é obtido de gráficos ou correlações próprios de cada configuração.</p>
-          </div>
-          <figure class="hx-figure">
-            <svg class="hx-svg" viewBox="0 0 680 395" role="img" aria-label="Esquema de trocador casco e tubos com 1 passe no casco e 2 passes nos tubos. A corrente quente entra pelo bocal superior do casco e sai pelo bocal inferior. A corrente fria entra pelo cabeçote inferior, atravessa os tubos inferiores, retorna pelo cabeçote da direita, volta pelos tubos superiores e sai pelo cabeçote superior, separado pela divisória.">
-              <defs>
-                <marker id="arrHot" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--red)"/></marker>
-                <marker id="arrCold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--green)"/></marker>
-              </defs>
-              <!-- bocais -->
-              <rect x="485" y="52" width="30" height="58" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"/>
-              <rect x="200" y="290" width="30" height="48" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"/>
-              <rect x="60" y="132" width="55" height="28" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"/>
-              <rect x="60" y="240" width="55" height="28" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"/>
-              <!-- casco e cabecotes -->
-              <rect x="175" y="110" width="345" height="180" fill="color-mix(in srgb,var(--red) 7%,var(--surface))" stroke="var(--ink)" stroke-width="3"/>
-              <path d="M175 110 L140 110 A30 90 0 0 0 140 290 L175 290 Z" fill="color-mix(in srgb,var(--green) 9%,var(--surface))" stroke="var(--ink)" stroke-width="3"/>
-              <path d="M520 110 L555 110 A30 90 0 0 1 555 290 L520 290 Z" fill="color-mix(in srgb,var(--green) 9%,var(--surface))" stroke="var(--ink)" stroke-width="3"/>
-              <!-- divisoria no cabecote esquerdo -->
-              <line x1="118" y1="200" x2="175" y2="200" stroke="var(--ink)" stroke-width="7"/>
-              <!-- chicanas segmentais do casco -->
-              <line x1="255" y1="110" x2="255" y2="232" stroke="var(--ink)" stroke-width="6" opacity=".65"/>
-              <line x1="345" y1="168" x2="345" y2="290" stroke="var(--ink)" stroke-width="6" opacity=".65"/>
-              <line x1="435" y1="110" x2="435" y2="232" stroke="var(--ink)" stroke-width="6" opacity=".65"/>
-              <!-- tubos: ida embaixo, volta em cima -->
-              <g stroke="var(--green)" stroke-width="7" opacity=".55" stroke-linecap="round">
-                <line x1="175" y1="128" x2="520" y2="128"/><line x1="175" y1="153" x2="520" y2="153"/><line x1="175" y1="178" x2="520" y2="178"/>
-                <line x1="175" y1="222" x2="520" y2="222"/><line x1="175" y1="247" x2="520" y2="247"/><line x1="175" y1="272" x2="520" y2="272"/>
-              </g>
-              <!-- corrente fria nos tubos -->
-              <line x1="70" y1="254" x2="104" y2="254" stroke="var(--green)" stroke-width="4" marker-end="url(#arrCold)"/>
-              <line x1="300" y1="234" x2="362" y2="234" stroke="var(--green)" stroke-width="4" marker-end="url(#arrCold)"/>
-              <path d="M530 247 A38 47 0 0 0 530 153" fill="none" stroke="var(--green)" stroke-width="4" marker-end="url(#arrCold)"/>
-              <line x1="362" y1="165" x2="300" y2="165" stroke="var(--green)" stroke-width="4" marker-end="url(#arrCold)"/>
-              <line x1="104" y1="146" x2="70" y2="146" stroke="var(--green)" stroke-width="4" marker-end="url(#arrCold)"/>
-              <!-- corrente quente no casco, contornando as chicanas -->
-              <line x1="500" y1="58" x2="500" y2="98" stroke="var(--red)" stroke-width="4" marker-end="url(#arrHot)"/>
-              <line x1="500" y1="128" x2="500" y2="172" stroke="var(--red)" stroke-width="4" marker-end="url(#arrHot)"/>
-              <line x1="390" y1="262" x2="390" y2="214" stroke="var(--red)" stroke-width="4" marker-end="url(#arrHot)"/>
-              <line x1="300" y1="140" x2="300" y2="188" stroke="var(--red)" stroke-width="4" marker-end="url(#arrHot)"/>
-              <line x1="215" y1="248" x2="215" y2="326" stroke="var(--red)" stroke-width="4" marker-end="url(#arrHot)"/>
-              <!-- rotulos com subindices -->
-              <text class="hot" x="500" y="38" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan class="svg-sub" dy="5">q,ent</tspan></text>
-              <text class="hot" x="215" y="372" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan class="svg-sub" dy="5">q,sai</tspan></text>
-              <text class="cold" x="62" y="116" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan class="svg-sub" dy="5">f,sai</tspan></text>
-              <text class="cold" x="62" y="302" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan class="svg-sub" dy="5">f,ent</tspan></text>
-            </svg>
-            <figcaption>Trocador casco e tubos com 1 passe no casco e 2 passes nos tubos. A corrente quente escoa pelo casco, contornando as chicanas. A corrente fria entra no cabeçote inferior, atravessa os tubos de ida, retorna no cabeçote da direita e volta pelos tubos superiores. A linha horizontal no cabeçote da esquerda é a divisória que separa a entrada da saída dos tubos. É esse arranjo, parte em paralelo e parte em contracorrente, que pede a correção <i>F</i>.</figcaption>
-          </figure>
-        </div>
-      </div>
-      <div class="ntu">
+      
+<div class="lmtd mldt">
+<div class="sec-head"><h2>Média logarítmica das diferenças de temperatura</h2>
+<p>Para dimensionar um trocador de calor, a média logarítmica é a média correta para usar com a taxa de calor. A média aritmética só serve como aproximação, e apenas quando as diferenças nas duas extremidades são próximas.</p></div>
+
+<nav style="display:flex;flex-wrap:wrap;gap:8px;margin:14px 0">
+<a href="#mldt-1">O que é</a><a href="#mldt-2">Um passe</a><a href="#mldt-3">Mais passes</a><a href="#mldt-4">Fator F</a><a href="#mldt-5">Exemplo</a><a href="#mldt-6">Média aritmética</a><a href="#mldt-7">Referências</a></nav><h3 id="mldt-1">O que é a média logarítmica</h3>
+<p>Por que não usar simplesmente a média das diferenças de temperatura? Porque a diferença entre as correntes varia ao longo do trocador, e a forma dessa variação é uma curva, não uma reta. Onde a diferença é grande, o calor passa depressa e ela cai depressa. Onde é pequena, a queda é lenta. A diferença média que realmente empurra o calor fica abaixo da média simples das pontas:</p>
+<div class="eq-block">Δ<i>T</i><sub>ml</sub> = <span class="frac"><span>Δ<i>T</i><sub>1</sub> − Δ<i>T</i><sub>2</sub></span><span>ln(Δ<i>T</i><sub>1</sub>/Δ<i>T</i><sub>2</sub>)</span></span></div>
+<p>Δ<i>T</i><sub>1</sub> e Δ<i>T</i><sub>2</sub> são as diferenças entre o fluido quente e o frio em cada extremidade. Em contracorrente e em paralelo:</p>
+<div class="eq-block"><i>q</i> = <i>U</i> <i>A</i> Δ<i>T</i><sub>ml</sub></div>
+<svg viewBox="0 0 680 260" style="width:100%;background:var(--surface);border:1px solid var(--line);border-radius:16px" role="img" aria-label="Perfis de temperatura em contracorrente e em paralelo">
+<text x="170" y="28" text-anchor="middle" font-weight="700">Contracorrente</text>
+<line x1="60" y1="220" x2="300" y2="220" stroke="currentColor"/><line x1="60" y1="220" x2="60" y2="45" stroke="currentColor"/>
+<path d="M60 70 Q180 105 300 150" fill="none" stroke="#c0392b" stroke-width="3"/>
+<path d="M60 120 Q180 160 300 200" fill="none" stroke="#1e8449" stroke-width="3"/>
+<text x="66" y="62" fill="#c0392b">quente</text><text x="250" y="215" fill="#1e8449">frio</text>
+<text x="180" y="245" text-anchor="middle">posição ao longo do trocador</text>
+<text x="510" y="28" text-anchor="middle" font-weight="700">Paralelo</text>
+<line x1="400" y1="220" x2="640" y2="220" stroke="currentColor"/><line x1="400" y1="220" x2="400" y2="45" stroke="currentColor"/>
+<path d="M400 60 Q520 120 640 150" fill="none" stroke="#c0392b" stroke-width="3"/>
+<path d="M400 205 Q520 175 640 160" fill="none" stroke="#1e8449" stroke-width="3"/>
+<text x="406" y="52" fill="#c0392b">quente</text><text x="406" y="218" fill="#1e8449">frio</text>
+<text x="520" y="245" text-anchor="middle">posição ao longo do trocador</text></svg>
+<p><b>Figura 1.</b> Perfis de temperatura em contracorrente e em paralelo. As diferenças nas extremidades são Δ<i>T</i><sub>1</sub> e Δ<i>T</i><sub>2</sub>.</p>
+
+<h3 id="mldt-2">Um passe no casco e um passe nos tubos</h3>
+<table><tr><th>Arranjo</th><th>Δ<i>T</i><sub>1</sub></th><th>Δ<i>T</i><sub>2</sub></th></tr>
+<tr><td>Contracorrente</td><td><i>T</i><sub>q,ent</sub> − <i>T</i><sub>f,sai</sub></td><td><i>T</i><sub>q,sai</sub> − <i>T</i><sub>f,ent</sub></td></tr>
+<tr><td>Paralelo</td><td><i>T</i><sub>q,ent</sub> − <i>T</i><sub>f,ent</sub></td><td><i>T</i><sub>q,sai</sub> − <i>T</i><sub>f,sai</sub></td></tr></table>
+<p>Os subscritos q e f indicam fluido quente e fluido frio. A ordem de Δ<i>T</i><sub>1</sub> e Δ<i>T</i><sub>2</sub> não altera o resultado.</p>
+<p><b>Hipóteses:</b> regime permanente, <i>U</i> constante, calor específico e vazão constantes, perdas para o ambiente desprezíveis e condução na direção do escoamento desprezível. O trocador 1-1 é uma idealização da contracorrente, ou do paralelo, pura.</p>
+<p><b>Caso limite:</b> se Δ<i>T</i><sub>1</sub> = Δ<i>T</i><sub>2</sub>, a fórmula resulta em 0/0 e o limite é o próprio valor comum: Δ<i>T</i><sub>ml</sub> = Δ<i>T</i><sub>1</sub> = Δ<i>T</i><sub>2</sub>.</p>
+
+<svg viewBox="0 0 680 300" style="width:100%;background:var(--surface);border:1px solid var(--line);border-radius:16px" role="img" aria-label="Desenho de trocador casco e tubos com correntes de entrada e saída">
+<rect x="170" y="90" width="340" height="130" fill="none" stroke="currentColor" stroke-width="3"/>
+<path d="M170 90 L135 90 A25 65 0 0 0 135 220 L170 220 Z" fill="none" stroke="currentColor" stroke-width="3"/>
+<path d="M510 90 L545 90 A25 65 0 0 1 545 220 L510 220 Z" fill="none" stroke="currentColor" stroke-width="3"/>
+<line x1="118" y1="155" x2="170" y2="155" stroke="currentColor" stroke-width="6"/>
+<g stroke="#1e8449" stroke-width="5" opacity=".6"><line x1="170" y1="115" x2="510" y2="115"/><line x1="170" y1="140" x2="510" y2="140"/><line x1="170" y1="175" x2="510" y2="175"/><line x1="170" y1="200" x2="510" y2="200"/></g>
+<g stroke="currentColor" stroke-width="5" opacity=".6"><line x1="250" y1="90" x2="250" y2="180"/><line x1="340" y1="130" x2="340" y2="220"/><line x1="430" y1="90" x2="430" y2="180"/></g>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker><marker id="ac" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1e8449"/></marker></defs>
+<line x1="460" y1="35" x2="460" y2="82" stroke="#c0392b" stroke-width="4" marker-end="url(#ah)"/>
+<text x="460" y="25" text-anchor="middle" fill="#c0392b"><tspan font-style="italic">T</tspan><tspan dy="4" font-size="11">q,ent</tspan></text>
+<line x1="220" y1="228" x2="220" y2="272" stroke="#c0392b" stroke-width="4" marker-end="url(#ah)"/>
+<text x="220" y="292" text-anchor="middle" fill="#c0392b"><tspan font-style="italic">T</tspan><tspan dy="4" font-size="11">q,sai</tspan></text>
+<line x1="55" y1="190" x2="108" y2="190" stroke="#1e8449" stroke-width="4" marker-end="url(#ac)"/>
+<text x="55" y="178" text-anchor="middle" fill="#1e8449"><tspan font-style="italic">T</tspan><tspan dy="4" font-size="11">f,ent</tspan></text>
+<line x1="108" y1="122" x2="55" y2="122" stroke="#1e8449" stroke-width="4" marker-end="url(#ac)"/>
+<text x="55" y="110" text-anchor="middle" fill="#1e8449"><tspan font-style="italic">T</tspan><tspan dy="4" font-size="11">f,sai</tspan></text>
+</svg>
+<p><b>Figura 2.</b> Trocador casco e tubos com 1 passe no casco e 2 passes nos tubos. A corrente quente entra pelo bocal superior do casco e sai pelo inferior. A corrente fria entra no cabeçote inferior, atravessa os tubos, retorna no cabeçote da direita e sai pelo cabeçote superior.</p>
+<h3 id="mldt-3">Um passe no casco e mais passes nos tubos</h3>
+<p>Com dois ou mais passes nos tubos, o fluido dos tubos passa parte do caminho em contracorrente e parte em paralelo com o fluido do casco. O cálculo é feito em dois passos: primeiro, a média logarítmica como se fosse contracorrente pura, com as temperaturas reais das extremidades, Δ<i>T</i><sub>ml,cc</sub>. Depois, a correção pelo fator <i>F</i>:</p>
+<div class="eq-block"><i>q</i> = <i>U</i> <i>A</i> <i>F</i> Δ<i>T</i><sub>ml,cc</sub></div>
+<p class="warn"><b>Aviso:</b> a contracorrente é apenas uma referência de cálculo. As temperaturas terminais não mudam e não devem ser recalculadas para o arranjo real.</p>
+
+<h3 id="mldt-4">O fator de correção <i>F</i></h3>
+<p>Com o fluido frio nos tubos e o quente no casco, <i>F</i> depende de dois parâmetros. <i>P</i> é sempre do fluido dos tubos:</p>
+<div class="eq-block"><span class="eq-stack"><span><i>P</i> = <span class="frac"><span><i>T</i><sub>f,sai</sub> − <i>T</i><sub>f,ent</sub></span><span><i>T</i><sub>q,ent</sub> − <i>T</i><sub>f,ent</sub></span></span></span><span><i>R</i> = <span class="frac"><span><i>T</i><sub>q,ent</sub> − <i>T</i><sub>q,sai</sub></span><span><i>T</i><sub>f,sai</sub> − <i>T</i><sub>f,ent</sub></span></span></span></span></div>
+<p>Para um passe no casco e número par de passes nos tubos, com <i>R</i> ≠ 1 e <i>S</i> = √(<i>R</i>² + 1), usa-se a equação do fator <i>F</i> dos livros de transferência de calor, da qual os gráficos de <i>F</i> são traçados. Evite <i>F</i> abaixo de cerca de 0,75 a 0,80. Se um dos fluidos muda de fase a temperatura constante, <i>F</i> = 1 em qualquer arranjo.</p>
+
+<h3 id="mldt-5">Exemplo numérico completo</h3>
+<p>Água quente a 1,5 kg/s entra a 100 °C e sai a 60 °C, aquecendo 2,0 kg/s de água que entra a 20 °C. <i>U</i> = 850 W/(m² °C) e <i>c</i><sub>p</sub> = 4180 J/(kg °C) nas duas correntes.</p>
+<div class="eq-block"><span class="eq-stack"><span><i>q</i> = 1,5 (4180) (100 − 60) = 250800 W</span><span><i>T</i><sub>f,sai</sub> = 20 + 250800/(2,0 (4180)) = 50 °C</span><span>Δ<i>T</i><sub>1</sub> = 100 − 50 = 50 °C</span><span>Δ<i>T</i><sub>2</sub> = 60 − 20 = 40 °C</span><span>Δ<i>T</i><sub>ml</sub> = (50 − 40)/ln(50/40) = 44,8 °C</span></span></div>
+<table><tr><th>Arranjo</th><th>Diferença média efetiva (°C)</th><th>Área (m²)</th></tr>
+<tr><td>Contracorrente, 1 passe nos tubos</td><td>44,8</td><td>6,6</td></tr>
+<tr><td>1 passe no casco, 2 nos tubos, <i>F</i> = 0,89</td><td>39,9</td><td>7,4</td></tr>
+<tr><td>Paralelo</td><td>33,7</td><td>8,8</td></tr></table>
+<p>Com dois passes, <i>P</i> = 0,375 e <i>R</i> = 1,333, o que dá <i>F</i> = 0,89. Na prática, dobrar os passes aumenta a velocidade nos tubos e pode elevar <i>U</i>, compensando parte da penalidade do <i>F</i>.</p>
+
+<h3 id="mldt-6">Comparação com a média aritmética</h3>
+<div class="eq-block">Δ<i>T</i><sub>ma</sub> = <span class="frac"><span>Δ<i>T</i><sub>1</sub> + Δ<i>T</i><sub>2</sub></span><span>2</span></span></div>
+<table><tr><th>Grandeza</th><th>Diferenças próximas</th><th>Diferenças afastadas</th></tr>
+<tr><td>Δ<i>T</i><sub>1</sub> (°C)</td><td>50</td><td>100</td></tr>
+<tr><td>Δ<i>T</i><sub>2</sub> (°C)</td><td>40</td><td>10</td></tr>
+<tr><td>Média logarítmica (°C)</td><td>44,8</td><td>39,1</td></tr>
+<tr><td>Média aritmética (°C)</td><td>45,0</td><td>55,0</td></tr>
+<tr><td>Erro da aritmética</td><td>+0,4%</td><td>+41%</td></tr>
+<tr><td>Erro na área</td><td>−0,4%</td><td>−29%</td></tr></table>
+<p>Até uma razão de cerca de 1,5 entre a maior e a menor diferença, a média aritmética serve para estimativas rápidas. Acima disso, o erro cresce e a logarítmica é a escolha segura.</p>
+<p>No exemplo da seção 5, a média aritmética em contracorrente é 45 °C e em paralelo também é 45 °C, embora o paralelo exija cerca de 33% mais área. A média aritmética não enxerga o arranjo. Só a logarítmica mostra a vantagem da contracorrente.</p>
+</div>
+<h3 id="mldt-7">Referências</h3>
+<p>INCROPERA, F. P. et al. <i>Fundamentos de Transferência de Calor e de Massa</i>. Capítulo de trocadores de calor: dedução da média logarítmica, fator de correção <i>F</i> e gráficos.</p>
+<p>ÇENGEL, Y. A.; GHAJAR, A. J. <i>Transferência de Calor e Massa: uma abordagem prática</i>. Capítulo de trocadores de calor: exemplos resolvidos e aplicações.</p>
+</div>
+<div class="ntu">
         <div class="sec-head">
           <h2>Método da efetividade-NUT</h2>
           <p>Quando as temperaturas de saída não são conhecidas, a média logarítmica pede tentativas. O método da efetividade resolve direto: ele compara a taxa de calor real com a maior taxa de calor possível no trocador.</p>
@@ -800,5 +826,53 @@ window.addEventListener("hashchange", function(){ setMenu(false); });
 window.addEventListener("hashchange", route);
 route();
 </script>
-</body>
+<script>
+(function(){
+ var root=document.querySelector('.mldt'); if(!root) return;
+ var heads=[].slice.call(root.querySelectorAll('h3[id^="mldt-"]'));
+ var groups=heads.map(function(h){var d=document.createElement('div');d.className='mldt-panel';d.id=h.id+'-panel';h.parentNode.insertBefore(d,h);var n=h;while(n&&!(n.tagName==='H3'&&n!==h)){var nx=n.nextSibling;d.appendChild(n);n=nx;}return d;});
+ function show(id){groups.forEach(function(g){g.style.display=(g.id===id+'-panel')?'':'none';});}
+ root.querySelectorAll('nav a[href^="#mldt-"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();show(a.getAttribute('href').slice(1));root.scrollIntoView();});});
+ show('mldt-1');
+})();
+</script><script>
+(function(){
+ function apply(){
+  var parts=(location.hash||'').replace(/^#\/?/,'').split('/');
+  var met=document.getElementById('metodos'), int=document.getElementById('internos'), fer=document.getElementById('ferramenta'), dia=document.getElementById('diagrama');
+  if(!met) return;
+  met.style.display=''; int.style.display=''; fer.style.display=''; if(dia)dia.style.display='';
+  if(parts[0]==='destilacao'&&parts[1]==='ferramenta'){ int.style.display='none'; if(dia)dia.style.display='none';
+    [].slice.call(met.children).forEach(function(c){ if(c!==fer && !c.contains(fer)) c.style.display='none'; else c.style.display=''; });
+  } else if(parts[0]==='destilacao'&&parts[1]==='internos'){ met.style.display='none'; }
+  else if(parts[0]==='destilacao'){ int.style.display='none'; }
+ }
+ window.addEventListener('hashchange',function(){setTimeout(apply,50);}); setTimeout(apply,50);
+})();
+</script><script>
+(function(){
+ function apply(){
+  if(!location.hash.includes('trocadores')) return;
+  var view=document.getElementById('topicView'); if(!view||view.hidden) return;
+  var lm=view.querySelector('.lmtd'), nt=view.querySelector('.ntu');
+  if(!lm||view.querySelector('.hx-menu')) { if(lm) toggle(); return; }
+  var menu=document.createElement('nav'); menu.className='hx-menu subnav';
+  menu.innerHTML='<a href="#" data-hx="mldt">1. Média logarítmica</a> <a href="#" data-hx="ntu">2. Método da efetividade-NUT</a> <a href="#" data-hx="videos">3. Problemas resolvidos</a>';
+  lm.parentNode.insertBefore(menu,lm);
+  window.__hx='none';
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();window.__hx=a.dataset.hx;toggle();});});
+  toggle();
+  function toggle(){
+   var vids=[].slice.call(view.querySelectorAll('.topic-grid'));
+   lm.style.display=window.__hx==='mldt'?'':'none';
+   if(nt)nt.style.display=window.__hx==='ntu'?'':'none';
+   vids.forEach(function(v){v.style.display=window.__hx==='videos'?'':'none';});
+  }
+  window.__hxToggle=toggle;
+ }
+ function toggle(){ if(window.__hxToggle)window.__hxToggle(); }
+ window.addEventListener('hashchange',function(){setTimeout(apply,80);}); setTimeout(apply,80);
+ new MutationObserver(function(){setTimeout(apply,30);}).observe(document.body,{childList:true,subtree:true});
+})();
+</script></body>
 </html>
