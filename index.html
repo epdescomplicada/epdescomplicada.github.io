@@ -304,7 +304,7 @@ footer.site{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut
   .mldt-video-copy{padding:0 4px 4px}
 }
 @media (prefers-reduced-motion: reduce){.mldt-video-play span{transition:none}}
-</style>
+.menu-soon{opacity:.62;cursor:default}.area-group{margin:34px 0}.area-group h2{font-size:1.35rem;margin-bottom:12px}.area-links{display:grid;gap:10px}.area-link{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-decoration:none}.area-link small{color:var(--muted);white-space:nowrap}.soon-row{opacity:.72}.area-playlists{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.area-playlists a{font-size:.85rem;font-weight:700}</style>
 </head>
 <body>
 
@@ -317,12 +317,10 @@ footer.site{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut
       <div class="menu-wrap" id="menuWrap">
         <button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="menuPanel" aria-haspopup="true">Menu <span aria-hidden="true">▾</span></button>
         <div class="menu-panel" id="menuPanel" hidden>
-          <p>Temas</p>
-          <a href="#/destilacao"><span>01</span>Destilação</a>
-          <a href="#/psicrometria"><span>02</span>Psicrometria</a>
-          <a href="#/extracao"><span>03</span>Extração líquido-líquido</a>
-          <a href="#/trocadores"><span>04</span>Trocadores de calor</a>
-          <a href="#/evaporacao"><span>05</span>Evaporação</a>
+          <p>Grandes áreas</p>
+          <a href="#/operacoes-unitarias"><span>01</span>Operações Unitárias</a>
+          <a class="menu-soon"><span>02</span>Fenômenos de Transporte (em breve)</a>
+          <a class="menu-soon"><span>03</span>Termodinâmica (em breve)</a>
         </div>
       </div>
       <a class="cta" href="https://m.youtube.com/c/EngenhariadeProcessosdescomplicada" target="_blank" rel="noopener">YouTube @CanalEPD</a>
@@ -339,7 +337,7 @@ footer.site{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut
         <div class="rule" aria-hidden="true"><i class="g"></i><span class="g"></span><i class="g"></i><i class="r"></i><span class="r"></span><i class="r"></i></div>
         <p class="lead">Cada tema tem a sua página, com os vídeos do canal na sequência em que foram pensados e o conceito central.</p>
         <div class="actions">
-          <a class="btn primary" href="#temas">Escolher um tema</a>
+          <a class="btn primary" href="#temas">Escolher uma área</a>
         </div>
       </div>
       <figure>
@@ -350,8 +348,8 @@ footer.site{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut
 
     <section id="temas" class="wrap" aria-labelledby="temasTitulo">
       <div class="sec-head">
-        <h2 id="temasTitulo">Temas</h2>
-        <p>Comece pelo tema da sua prova ou do seu projeto. Dentro de cada página, os vídeos seguem a ordem das playlists do canal.</p>
+        <h2 id="temasTitulo">Grandes áreas</h2>
+        <p>Comece pela grande área. Dentro dela, cada tema leva à página do site ou, enquanto a página não existe, à playlist do canal.</p>
       </div>
       <div class="directory" id="directory"></div>
     </section>
@@ -607,12 +605,16 @@ var TEMAS = [
 
 <h3 id="mldt-5">Exemplo numérico completo</h3>
 <p>Água quente a 1,5 kg/s entra a 100 °C e sai a 60 °C, aquecendo 2,0 kg/s de água que entra a 20 °C. <i>U</i> = 850 W/(m² °C) e <i>c</i><sub>p</sub> = 4180 J/(kg °C) nas duas correntes.</p>
-<div class="eq-block"><span class="eq-stack"><span><i>q</i> = 1,5 (4180) (100 − 60) = 250800 W</span><span><i>T</i><sub>f,sai</sub> = 20 + 250800/(2,0 (4180)) = 50 °C</span><span>Δ<i>T</i><sub>1</sub> = 100 − 50 = 50 °C</span><span>Δ<i>T</i><sub>2</sub> = 60 − 20 = 40 °C</span><span>Δ<i>T</i><sub>ml</sub> = (50 − 40)/ln(50/40) = 44,8 °C</span></span></div>
+<div class="eq-block"><span class="eq-stack"><span><i>q</i> = <i>ṁ</i><sub>q</sub> <i>c</i><sub>p</sub> (<i>T</i><sub>q,ent</sub> − <i>T</i><sub>q,sai</sub>)</span><span><i>q</i> = 1,5 (4180) (100 − 60) = 250.800 W</span><span><i>T</i><sub>f,sai</sub> = <i>T</i><sub>f,ent</sub> + <span class="frac"><span><i>q</i></span><span><i>ṁ</i><sub>f</sub> <i>c</i><sub>p</sub></span></span></span><span><i>T</i><sub>f,sai</sub> = 20 + 250.800/(2,0 (4180)) = 50 °C</span><span>Δ<i>T</i><sub>1</sub> = <i>T</i><sub>q,ent</sub> − <i>T</i><sub>f,sai</sub> = 100 − 50 = 50 °C</span><span>Δ<i>T</i><sub>2</sub> = <i>T</i><sub>q,sai</sub> − <i>T</i><sub>f,ent</sub> = 60 − 20 = 40 °C</span><span>Δ<i>T</i><sub>ml</sub> = <span class="frac"><span>Δ<i>T</i><sub>1</sub> − Δ<i>T</i><sub>2</sub></span><span>ln(Δ<i>T</i><sub>1</sub>/Δ<i>T</i><sub>2</sub>)</span></span> = <span class="frac"><span>50 − 40</span><span>ln(50/40)</span></span> = 44,8 °C</span></span></div>
+<p>Com um passe no casco e dois passes nos tubos, primeiro calculam-se <i>P</i>, <i>R</i> e <i>S</i>:</p>
+<div class="eq-block"><span class="eq-stack"><span><i>P</i> = <span class="frac"><span><i>T</i><sub>f,sai</sub> − <i>T</i><sub>f,ent</sub></span><span><i>T</i><sub>q,ent</sub> − <i>T</i><sub>f,ent</sub></span></span> = <span class="frac"><span>50 − 20</span><span>100 − 20</span></span> = 0,375</span><span><i>R</i> = <span class="frac"><span><i>T</i><sub>q,ent</sub> − <i>T</i><sub>q,sai</sub></span><span><i>T</i><sub>f,sai</sub> − <i>T</i><sub>f,ent</sub></span></span> = <span class="frac"><span>100 − 60</span><span>50 − 20</span></span> = 1,333</span><span><i>S</i> = √(<i>R</i>² + 1) = √(1,333² + 1) = 1,667</span><span><i>F</i> = <span class="frac"><span><i>S</i> ln[(1 − <i>P</i>)/(1 − <i>P</i> <i>R</i>)]</span><span>(<i>R</i> − 1) ln[(2 − <i>P</i> (<i>R</i> + 1 − <i>S</i>))/(2 − <i>P</i> (<i>R</i> + 1 + <i>S</i>))]</span></span> = 0,89</span></span></div>
+<p>Depois, a área em cada arranjo:</p>
+<div class="eq-block"><span class="eq-stack"><span><i>A</i> = <span class="frac"><span><i>q</i></span><span><i>U</i> Δ<i>T</i><sub>ml</sub></span></span> = <span class="frac"><span>250.800</span><span>850 (44,8)</span></span> = 6,6 m²</span><span><i>A</i> = <span class="frac"><span><i>q</i></span><span><i>U</i> <i>F</i> Δ<i>T</i><sub>ml</sub></span></span> = <span class="frac"><span>250.800</span><span>850 (0,89) (44,8)</span></span> = 7,4 m²</span></span></div>
 <table><tr><th>Arranjo</th><th>Diferença média efetiva (°C)</th><th>Área (m²)</th></tr>
 <tr><td>Contracorrente, 1 passe nos tubos</td><td>44,8</td><td>6,6</td></tr>
 <tr><td>1 passe no casco, 2 nos tubos, <i>F</i> = 0,89</td><td>39,9</td><td>7,4</td></tr>
 <tr><td>Paralelo</td><td>33,7</td><td>8,8</td></tr></table>
-<p>Com dois passes, <i>P</i> = 0,375 e <i>R</i> = 1,333, o que dá <i>F</i> = 0,89. Na prática, dobrar os passes aumenta a velocidade nos tubos e pode elevar <i>U</i>, compensando parte da penalidade do <i>F</i>.</p>
+<p>Na prática, dobrar os passes aumenta a velocidade nos tubos e pode elevar <i>U</i>, compensando parte da penalidade do <i>F</i>.</p>
 
 <h3 id="mldt-6">Comparação com a média aritmética</h3>
 <div class="eq-block">Δ<i>T</i><sub>ma</sub> = <span class="frac"><span>Δ<i>T</i><sub>1</sub> + Δ<i>T</i><sub>2</sub></span><span>2</span></span></div>
@@ -692,18 +694,43 @@ var TEMAS = [
     passos:["Balanços de massa e energia","Simples e múltiplo efeito","Problemas resolvidos"] }
 ];
 
-/* indice de temas da pagina inicial */
+/* indice de grandes areas da pagina inicial */
 var directory = document.getElementById("directory");
-TEMAS.forEach(function(t){
-  var a = document.createElement("a");
-  a.className = "dir-row";
-  a.href = "#/" + t.id;
-  a.innerHTML = "<span class='n'>" + t.n + "</span>" +
-    "<span><h3>" + t.nome + "</h3><p>" + t.resumo + "</p></span>" +
-    "<span class='tag'>" + t.tag + "</span>" +
-    "<span class='arrow' aria-hidden='true'>→</span>";
-  directory.appendChild(a);
+[["01","Operações Unitárias","Operações mecânicas, de transferência de calor, de transferência de massa e simultâneas de calor e massa.","#/operacoes-unitarias","Entrar"],
+ ["02","Fenômenos de Transporte (em breve)","Fundamentos de escoamento e dos mecanismos de transferência de calor e de massa.","","Em breve"],
+ ["03","Termodinâmica (em breve)","Equilíbrio, propriedades e balanços de energia.","","Em breve"]].forEach(function(a){
+  var el=document.createElement(a[3]?"a":"div");el.className="dir-row"+(a[3]?"":" soon-row");if(a[3])el.href=a[3];
+  el.innerHTML="<span class='n'>"+a[0]+"</span><span><h3>"+a[1]+"</h3><p>"+a[2]+"</p></span><span class='tag'>"+a[4]+"</span><span class='arrow' aria-hidden='true'>"+(a[3]?"→":"")+"</span>";
+  directory.appendChild(el);
 });
+function renderArea(){
+  function item(nome,href,nota,ext,playlists){var pls=playlists?playlists.map(function(x){return "<a href='"+pl(x[1])+"' target='_blank' rel='noopener'>"+x[0]+"</a>";}).join(""):"";return "<div class='area-link'><a href='"+href+"'"+(ext?" target='_blank' rel='noopener'":"")+"><span>"+nome+"</span></a><span class='area-playlists'><small>"+nota+"</small>"+pls+"</span></div>";}
+  function pl(id){return "https://www.youtube.com/playlist?list="+id;}
+  topicView.innerHTML="<section class='wrap'><p><a href='#/'>← Grandes áreas</a></p><h1>Operações Unitárias</h1>"+
+  "<div class='area-group'><h2>Operações mecânicas</h2><div class='area-links'>"+
+  item("Caracterização de partículas e de leitos",pl("PLsqyc_Q78Cdj4D8ADf8FTPKPhqGV4f1Xg"),"Em construção · playlist",1)+
+  item("Dinâmica de partícula",pl("PLsqyc_Q78Cdg6ZsfAKSI4kMMSHNiBGNjg"),"Em construção · playlist",1)+
+  item("Peneiramento",pl("PLsqyc_Q78CdiQoq1bGTAKehppb1MGfnbw"),"Em construção · playlist",1)+
+  item("Moagem",pl("PLsqyc_Q78CdjNFDEQN-qYQ_TwsUyRM7zV"),"Em construção · playlist",1)+
+  item("Sedimentação",pl("PLsqyc_Q78Cdiwefw91F9eDKe1UfXuyChj"),"Em construção · playlist",1)+
+  item("Filtração",pl("PLsqyc_Q78Cdjf0NYVB3NDmASuXzXOwbC0"),"Em construção · playlist",1)+
+  item("Separação sólido-gás",pl("PLsqyc_Q78CdhH4egWJBYPG548p_pJMc-B"),"Em construção · playlist",1)+
+  item("Escoamento em meios porosos",pl("PLsqyc_Q78CdgFkO_D7GnBJ4ok-diRyK2u"),"Em construção · playlist",1)+
+  item("Agitação e mistura",pl("PLsqyc_Q78Cdg5OEb87iISroMLq0EpasW0"),"Em construção · playlist",1)+
+  "</div></div>"+
+  "<div class='area-group'><h2>Operações de transferência de calor</h2><div class='area-links'>"+item("Trocadores de calor","#/trocadores","Página do tema",0,[["Playlist","PLsqyc_Q78CdhTj8u7Ki4lfcLkQMSwCWP0"]])+"</div></div>"+
+  "<div class='area-group'><h2>Operações de transferência de massa</h2><div class='area-links'>"+
+  item("Transferência de massa",pl("PLsqyc_Q78Cdj-pfc7tB1blUCUDjfkFBFn"),"Em construção · playlist",1)+
+  item("Extração líquido-líquido","#/extracao","Página do tema",0,[["Playlist","PLsqyc_Q78CdgSuEUk-8wqnFo2PQURvwLl"]])+
+  item("Absorção e esgotamento",pl("PLsqyc_Q78CdieuqPpW5aovBhs1P22q1Rk"),"Em construção · playlist",1)+"</div></div>"+
+  "<div class='area-group'><h2>Operações simultâneas de transferência de calor e de massa</h2><div class='area-links'>"+
+  item("Destilação","#/destilacao","Página do tema",0,[["Flash","PLsqyc_Q78CdjxMmP59TsEIp_T1NQ65dkk"],["Diferencial","PLsqyc_Q78Cdi_aWW4f7WgTli7zgo_2nCd"],["Contínua","PLsqyc_Q78Cdj3SjT0Tm5yWvm-gYfT5Za6"]])+
+  item("Psicrometria","#/psicrometria","Página do tema",0,[["Playlist","PLsqyc_Q78Cdi3iR66VKqVQcYRE5dtO1Vk"]])+
+  item("Evaporação","#/evaporacao","Página do tema",0,[["Playlist","PLsqyc_Q78CdhzITMaHc9rAS_RgBxRXyab"]])+
+  item("Secagem",pl("PLsqyc_Q78Cdh7spH-lIL7cIZakCV-QGLK"),"Em construção · playlist",1)+
+  item("Torres de resfriamento",pl("PLsqyc_Q78Cdgw90fVjDnSCTR2qlLigNLy"),"Em construção · playlist",1)+
+  "</div></div></section>";
+}
 
 /* pagina de um tema */
 var topicView = document.getElementById("topicView");
@@ -784,6 +811,8 @@ function route(){
     show(homeView);
     document.title = BASE_TITLE;
     if (!firstRoute) jumpTo(0);
+  } else if (page === "operacoes-unitarias") {
+    renderArea(); show(topicView); document.title = "Operações Unitárias — " + BASE_TITLE; if (!firstRoute) jumpTo(0);
   } else if (page === "destilacao") {
     show(destView);
     document.title = "Destilação — " + BASE_TITLE;
