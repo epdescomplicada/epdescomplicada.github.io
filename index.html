@@ -281,6 +281,25 @@ footer.site{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut
 }
 
 .mldt h3{margin:22px 0 8px}.mldt p{color:var(--muted);line-height:1.55}.mldt table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.95rem}.mldt th,.mldt td{border:1px solid var(--line);padding:8px;text-align:left}.mldt .refs{font-size:.88rem;border-left:3px solid var(--line);padding-left:12px;margin:14px 0}.mldt .warn{background:var(--chip);border-radius:12px;padding:12px 14px}
+
+/* previa: video ao final da media logaritmica */
+.mldt-video-card{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(230px,.85fr);gap:22px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0 8px;box-shadow:var(--shadow)}
+.mldt-video-thumb{position:relative;display:block;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,var(--navy),#17123d);text-decoration:none}
+.mldt-video-thumb img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;color:transparent;font-size:0}
+.mldt-video-play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(to top,rgba(0,0,0,.28),rgba(0,0,0,0) 55%)}
+.mldt-video-play span{display:grid;place-items:center;width:68px;height:48px;border-radius:14px;background:var(--red);color:#fff;font-size:1.35rem;line-height:1;box-shadow:0 8px 24px rgba(0,0,0,.32);transition:transform .18s ease}
+.mldt-video-thumb:hover .mldt-video-play span,.mldt-video-thumb:focus-visible .mldt-video-play span{transform:scale(1.06)}
+.mldt-video-heading{font-family:"Archivo",sans-serif;font-size:1.2rem;line-height:1.2;margin:30px 0 12px}
+.mldt-video-copy h5{font-family:"Archivo",sans-serif;font-size:clamp(1.08rem,2.4vw,1.35rem);line-height:1.25;margin:0 0 10px}
+.mldt-video-copy h5 a{color:var(--ink);text-decoration:none}
+.mldt-video-copy h5 a:hover{text-decoration:underline}
+.mldt-video-copy p{margin:0 0 16px}
+.mldt-video-link{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:999px;background:var(--navy);color:var(--navy-ink);font-weight:700;text-decoration:none}
+@media (max-width:700px){
+  .mldt-video-card{grid-template-columns:1fr;gap:16px;padding:14px}
+  .mldt-video-copy{padding:0 4px 4px}
+}
+@media (prefers-reduced-motion: reduce){.mldt-video-play span{transition:none}}
 </style>
 </head>
 <body>
@@ -521,8 +540,8 @@ var TEMAS = [
     extra: `
       
 <div class="lmtd mldt">
-<div class="sec-head"><h2>Média logarítmica das diferenças de temperatura</h2>
-<p>Para dimensionar um trocador de calor, a média logarítmica é a média correta para usar com a taxa de calor. A média aritmética só serve como aproximação, e apenas quando as diferenças nas duas extremidades são próximas.</p></div>
+<div class="sec-head"><h2>Média logarítmica das diferenças de temperatura (MLDT)</h2>
+<p>Para dimensionar um trocador de calor, a média logarítmica (em inglês, <i>LMTD</i>) é a média correta para usar com a taxa de calor. A média aritmética só serve como aproximação, e apenas quando as diferenças nas duas extremidades são próximas.</p></div>
 
 <nav style="display:flex;flex-wrap:wrap;gap:8px;margin:14px 0">
 <a href="#mldt-1">O que é</a><a href="#mldt-2">Um passe</a><a href="#mldt-3">Mais passes</a><a href="#mldt-4">Fator F</a><a href="#mldt-5">Exemplo</a><a href="#mldt-6">Média aritmética</a><a href="#mldt-7">Referências</a></nav><h3 id="mldt-1">O que é a média logarítmica</h3>
@@ -601,6 +620,17 @@ var TEMAS = [
 <tr><td>Erro na área</td><td>−0,4%</td><td>−29%</td></tr></table>
 <p>Até uma razão de cerca de 1,5 entre a maior e a menor diferença, a média aritmética serve para estimativas rápidas. Acima disso, o erro cresce e a logarítmica é a escolha segura.</p>
 <p>No exemplo da seção 5, a média aritmética em contracorrente é 45 °C e em paralelo também é 45 °C, embora o paralelo exija cerca de 33% mais área. A média aritmética não enxerga o arranjo. Só a logarítmica mostra a vantagem da contracorrente.</p>
+<h4 class="mldt-video-heading">Veja o método aplicado</h4>
+<div class="mldt-video-card">
+  <a class="mldt-video-thumb" href="https://www.youtube.com/watch?v=N1WfQ4pks2k" target="_blank" rel="noopener" aria-label="Assistir no YouTube: Média logarítmica (MLDT) em trocador de calor | Trocadores de calor (Problema 5)">
+    <img src="miniatura-video-mldt.jpg" width="1280" height="720" alt="Miniatura do vídeo Média logarítmica (MLDT) em trocador de calor | Trocadores de calor (Problema 5)" loading="lazy" decoding="async">
+    <span class="mldt-video-play" aria-hidden="true"><span>▶</span></span>
+  </a>
+  <div class="mldt-video-copy">
+    <h5><a href="https://www.youtube.com/watch?v=N1WfQ4pks2k" target="_blank" rel="noopener">Média logarítmica (MLDT) em trocador de calor | Trocadores de calor (Problema 5)</a></h5>
+    <p>Problema resolvido usando a média logarítmica em um trocador de calor.</p>
+    <a class="mldt-video-link" href="https://www.youtube.com/watch?v=N1WfQ4pks2k" target="_blank" rel="noopener">Assistir no YouTube</a>
+  </div>
 </div>
 <h3 id="mldt-7">Referências</h3>
 <p>INCROPERA, F. P. et al. <i>Fundamentos de Transferência de Calor e de Massa</i>. Capítulo de trocadores de calor: dedução da média logarítmica, fator de correção <i>F</i> e gráficos.</p>
