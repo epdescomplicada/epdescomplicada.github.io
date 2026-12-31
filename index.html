@@ -284,6 +284,8 @@ footer.site{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut
 
 .mldt h3{margin:22px 0 8px}.mldt p{color:var(--muted);line-height:1.55}.mldt table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.95rem}.mldt th,.mldt td{border:1px solid var(--line);padding:8px;text-align:left}.mldt .refs{font-size:.88rem;border-left:3px solid var(--line);padding-left:12px;margin:14px 0}.mldt .warn{background:var(--chip);border-radius:12px;padding:12px 14px}
 
+@media (max-width:640px){.mldt table{display:table;table-layout:fixed;font-size:.82rem}.mldt thead{display:table-header-group}.mldt tbody{display:table-row-group}.mldt tr{display:table-row;padding:0;border-bottom:none}.mldt th,.mldt td{display:table-cell;padding:7px 6px;overflow-wrap:anywhere}.mldt td::before{content:""}.mldt td:first-child{white-space:normal}}
+
 /* previa: video ao final da media logaritmica */
 .mldt-video-card{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(230px,.85fr);gap:22px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0 8px;box-shadow:var(--shadow)}
 .mldt-video-thumb{position:relative;display:block;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,var(--navy),#17123d);text-decoration:none}
@@ -410,6 +412,7 @@ footer.site{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut
           <h2>Introdução</h2>
           <p>Da explicação geral da destilação à resolução de problemas: equilíbrio líquido-vapor, métodos de McCabe-Thiele e de Ponchon-Savarit para estimar estágios, e a escolha entre pratos e recheio.</p>
           <p><span class="eq">y = α·x / (1 + (α − 1)·x)</span></p>
+          <p style="margin-top:22px; display:flex; flex-wrap:wrap; gap:10px"><a class="btn primary" href="https://www.youtube.com/playlist?list=PLsqyc_Q78CdjxMmP59TsEIp_T1NQ65dkk" target="_blank" rel="noopener">Playlist: Destilação flash</a> <a class="btn primary" href="https://www.youtube.com/playlist?list=PLsqyc_Q78Cdi_aWW4f7WgTli7zgo_2nCd" target="_blank" rel="noopener">Playlist: Destilação diferencial</a> <a class="btn primary" href="https://www.youtube.com/playlist?list=PLsqyc_Q78Cdj3SjT0Tm5yWvm-gYfT5Za6" target="_blank" rel="noopener">Playlist: Destilação contínua</a></p>
         </div>
       </div>
       <nav class="subnav" aria-label="Textos de Destilação">
@@ -524,17 +527,17 @@ var TEMAS = [
     eq:"y = α·x / (1 + (α − 1)·x)",
     detalhe:"Da explicação geral da destilação à resolução de problemas: equilíbrio líquido-vapor, métodos de McCabe-Thiele e de Ponchon-Savarit para estimar estágios, e a escolha entre pratos e recheio.",
     passos:["Conceito e equilíbrio líquido-vapor","Estimativa de estágios pelos dois métodos gráficos","Pratos ou recheio: o comparativo dos internos","Calcule você mesmo na ferramenta de destilação binária"] },
-  { id:"psicrometria", n:"02", nome:"Psicrometria", tag:"Carta psicrométrica",
+  { id:"psicrometria", playlist:"https://www.youtube.com/playlist?list=PLsqyc_Q78Cdi3iR66VKqVQcYRE5dtO1Vk", n:"02", nome:"Psicrometria", tag:"Carta psicrométrica",
     resumo:"Ar úmido, umidade relativa e leitura da carta psicrométrica.",
     eq:"ϕ = pᵥ / pˢᵃᵗ",
     detalhe:"Umidade relativa não é quantidade de água no ar: é a razão entre a pressão parcial do vapor e a pressão de saturação na mesma temperatura. A página organiza os vídeos da carta psicrométrica e dos problemas resolvidos.",
     passos:["Variáveis psicrométricas","Como ler a carta psicrométrica","Problemas resolvidos passo a passo"] },
-  { id:"extracao", n:"03", nome:"Extração líquido-líquido", tag:"Diagramas ternários",
+  { id:"extracao", playlist:"https://www.youtube.com/playlist?list=PLsqyc_Q78CdgSuEUk-8wqnFo2PQURvwLl", n:"03", nome:"Extração líquido-líquido", tag:"Diagramas ternários",
     resumo:"Diagramas ternários, linha de equilíbrio e linhas de amarração.",
     eq:"extrato + refinado = alimentação + solvente",
     detalhe:"Como ler o diagrama ternário, traçar linhas de amarração e contar estágios de extração em contracorrente, na ordem dos vídeos do canal.",
     passos:["Diagramas ternários e curva binodal","Linhas de amarração","Problemas resolvidos de extração"] },
-  { id:"trocadores", n:"04", nome:"Trocadores de calor", tag:"Problemas resolvidos",
+  { id:"trocadores", playlist:"https://www.youtube.com/playlist?list=PLsqyc_Q78CdhTj8u7Ki4lfcLkQMSwCWP0", n:"04", nome:"Trocadores de calor", tag:"Problemas resolvidos",
     resumo:"Média logarítmica e dimensionamento.",
     eq:"q = U A ΔTₘₗ",
     detalhe:"Do balanço de energia ao cálculo da área: diferença de temperatura média logarítmica, fatores de correção e os problemas resolvidos da playlist.",
@@ -682,7 +685,7 @@ var TEMAS = [
         </div>
         <p class="ntu-note">Com a efetividade calculada, a taxa de calor sai direto: <i>q</i> = <i>ε</i> <i>C</i><sub>mín</sub> (<i>T</i><sub>q,ent</sub> − <i>T</i><sub>f,ent</sub>). Depois, o balanço de energia em cada fluido dá as temperaturas de saída.</p>
       </div>` },
-  { id:"evaporacao", n:"05", nome:"Evaporação", tag:"Problemas resolvidos",
+  { id:"evaporacao", playlist:"https://www.youtube.com/playlist?list=PLsqyc_Q78CdhzITMaHc9rAS_RgBxRXyab", n:"05", nome:"Evaporação", tag:"Problemas resolvidos",
     resumo:"Evaporadores de simples e múltiplo efeito, balanços de massa e energia.",
     eq:"F = L + V",
     detalhe:"Concentração de soluções por evaporação: balanços de massa e energia, economia de vapor e os problemas resolvidos do canal.",
@@ -720,7 +723,7 @@ function renderTopic(t, index, sub){
     panels = panel("problemas",
         "<div class='topic-grid'>" +
           "<div><h2>Relação central</h2><span class='eq'>" + t.eq + "</span>" +
-          "<p style='margin-top:22px'><a class='btn primary' href='https://m.youtube.com/c/EngenhariadeProcessosdescomplicada' target='_blank' rel='noopener'>Ver os vídeos no YouTube</a></p></div>" +
+          "<p style='margin-top:22px'><a class='btn primary' href='" + t.playlist + "' target='_blank' rel='noopener'>Ver a playlist no YouTube</a></p></div>" +
           "<div><h2>Ordem de estudo</h2><ol class='steps'>" +
             t.passos.map(function(p){ return "<li>" + p + "</li>"; }).join("") +
           "</ol></div>" +
@@ -733,7 +736,7 @@ function renderTopic(t, index, sub){
       panel("relacao", "<h2>Relação central</h2><span class='eq'>" + t.eq + "</span>") +
       panel("ordem", "<h2>Ordem de estudo</h2><ol class='steps'>" +
         t.passos.map(function(p){ return "<li>" + p + "</li>"; }).join("") +
-        "</ol><p style='margin-top:22px'><a class='btn primary' href='https://m.youtube.com/c/EngenhariadeProcessosdescomplicada' target='_blank' rel='noopener'>Ver os vídeos no YouTube</a></p>");
+        "</ol><p style='margin-top:22px'><a class='btn primary' href='" + t.playlist + "' target='_blank' rel='noopener'>Ver a playlist no YouTube</a></p>");
   }
   topicView.innerHTML =
     "<div class='wrap'>" +
