@@ -304,7 +304,7 @@ footer.site{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut
   .mldt-video-copy{padding:0 4px 4px}
 }
 @media (prefers-reduced-motion: reduce){.mldt-video-play span{transition:none}}
-.menu-soon{opacity:.62;cursor:default}.area-group{margin:34px 0}.area-group h2{font-size:1.35rem;margin-bottom:12px}.area-links{display:grid;gap:10px}.area-link{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-decoration:none}.area-link small{color:var(--muted);white-space:nowrap}.soon-row{opacity:.72}</style>
+.menu-soon{opacity:.62;cursor:default}.area-group{margin:34px 0}.area-group h2{font-size:1.35rem;margin-bottom:12px}.area-links{display:grid;gap:10px}.area-link{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-decoration:none}.area-link small{color:var(--muted);white-space:nowrap}.soon-row{opacity:.72}.area-playlists{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.area-playlists a{font-size:.85rem;font-weight:700}</style>
 </head>
 <body>
 
@@ -704,7 +704,7 @@ var directory = document.getElementById("directory");
   directory.appendChild(el);
 });
 function renderArea(){
-  function item(nome,href,nota,ext){return "<a class='area-link' href='"+href+"'"+(ext?" target='_blank' rel='noopener'":"")+"><span>"+nome+"</span><small>"+nota+"</small></a>";}
+  function item(nome,href,nota,ext,playlists){var pls=playlists?playlists.map(function(x){return "<a href='"+pl(x[1])+"' target='_blank' rel='noopener'>"+x[0]+"</a>";}).join(""):"";return "<div class='area-link'><a href='"+href+"'"+(ext?" target='_blank' rel='noopener'":"")+"><span>"+nome+"</span></a><span class='area-playlists'><small>"+nota+"</small>"+pls+"</span></div>";}
   function pl(id){return "https://www.youtube.com/playlist?list="+id;}
   topicView.innerHTML="<section class='wrap'><p><a href='#/'>← Grandes áreas</a></p><h1>Operações Unitárias</h1>"+
   "<div class='area-group'><h2>Operações mecânicas</h2><div class='area-links'>"+
@@ -718,15 +718,15 @@ function renderArea(){
   item("Escoamento em meios porosos",pl("PLsqyc_Q78CdgFkO_D7GnBJ4ok-diRyK2u"),"Em construção · playlist",1)+
   item("Agitação e mistura",pl("PLsqyc_Q78Cdg5OEb87iISroMLq0EpasW0"),"Em construção · playlist",1)+
   "</div></div>"+
-  "<div class='area-group'><h2>Operações de transferência de calor</h2><div class='area-links'>"+item("Trocadores de calor","#/trocadores","Página do tema",0)+"</div></div>"+
+  "<div class='area-group'><h2>Operações de transferência de calor</h2><div class='area-links'>"+item("Trocadores de calor","#/trocadores","Página do tema",0,[["Playlist","PLsqyc_Q78CdhTj8u7Ki4lfcLkQMSwCWP0"]])+"</div></div>"+
   "<div class='area-group'><h2>Operações de transferência de massa</h2><div class='area-links'>"+
   item("Transferência de massa",pl("PLsqyc_Q78Cdj-pfc7tB1blUCUDjfkFBFn"),"Em construção · playlist",1)+
-  item("Extração líquido-líquido","#/extracao","Página do tema",0)+
+  item("Extração líquido-líquido","#/extracao","Página do tema",0,[["Playlist","PLsqyc_Q78CdgSuEUk-8wqnFo2PQURvwLl"]])+
   item("Absorção e esgotamento",pl("PLsqyc_Q78CdieuqPpW5aovBhs1P22q1Rk"),"Em construção · playlist",1)+"</div></div>"+
   "<div class='area-group'><h2>Operações simultâneas de transferência de calor e de massa</h2><div class='area-links'>"+
-  item("Destilação","#/destilacao","Página do tema",0)+
-  item("Psicrometria","#/psicrometria","Página do tema",0)+
-  item("Evaporação","#/evaporacao","Página do tema",0)+
+  item("Destilação","#/destilacao","Página do tema",0,[["Flash","PLsqyc_Q78CdjxMmP59TsEIp_T1NQ65dkk"],["Diferencial","PLsqyc_Q78Cdi_aWW4f7WgTli7zgo_2nCd"],["Contínua","PLsqyc_Q78Cdj3SjT0Tm5yWvm-gYfT5Za6"]])+
+  item("Psicrometria","#/psicrometria","Página do tema",0,[["Playlist","PLsqyc_Q78Cdi3iR66VKqVQcYRE5dtO1Vk"]])+
+  item("Evaporação","#/evaporacao","Página do tema",0,[["Playlist","PLsqyc_Q78CdhzITMaHc9rAS_RgBxRXyab"]])+
   item("Secagem",pl("PLsqyc_Q78Cdh7spH-lIL7cIZakCV-QGLK"),"Em construção · playlist",1)+
   item("Torres de resfriamento",pl("PLsqyc_Q78Cdgw90fVjDnSCTR2qlLigNLy"),"Em construção · playlist",1)+
   "</div></div></section>";
