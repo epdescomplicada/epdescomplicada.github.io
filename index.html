@@ -184,6 +184,8 @@ section{padding-block:36px}
   text-decoration:none;font-weight:600;font-size:.92rem;color:var(--ink);min-height:44px;
   display:inline-flex;align-items:center}
 .subnav a:hover{border-color:var(--navy)}
+.subnav a[aria-current="page"]{background:var(--navy);color:var(--navy-ink);border-color:var(--navy)}
+.topic-panel{padding-block:18px 6px}.topic-panel h2{margin:0 0 12px}.topic-panel p{color:var(--muted);line-height:1.55;max-width:72ch}
 
 /* destilacao */
 .methods{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
@@ -402,16 +404,21 @@ footer.site{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut
     <div class="wrap">
       <p class="crumb"><a href="#/">Início</a> <span aria-hidden="true">/</span> <a href="#temas">Temas</a> <span aria-hidden="true">/</span> <span>Destilação</span></p>
       <div class="page-head">
-        <span class="tag">Com ferramenta de cálculo</span>
+        <span class="tag">Estágios de equilíbrio</span>
         <h1 tabindex="-1" id="destTitle">Destilação</h1>
-        <p>Da explicação geral da destilação à resolução de problemas: equilíbrio líquido-vapor, métodos de McCabe-Thiele e de Ponchon-Savarit para estimar estágios, e a escolha entre pratos e recheio.</p>
-        <p><span class="eq">y = α·x / (1 + (α − 1)·x)</span></p>
+        <div id="destIntro" class="topic-panel" hidden>
+          <h2>Introdução</h2>
+          <p>Da explicação geral da destilação à resolução de problemas: equilíbrio líquido-vapor, métodos de McCabe-Thiele e de Ponchon-Savarit para estimar estágios, e a escolha entre pratos e recheio.</p>
+          <p><span class="eq">y = α·x / (1 + (α − 1)·x)</span></p>
+        </div>
       </div>
-      <nav class="subnav" aria-label="Nesta página">
-        <a href="#/destilacao/metodos">Métodos de cálculo</a>
-        <a href="#/destilacao/diagrama">Diagrama interativo</a>
-        <a href="#/destilacao/ferramenta">Ferramenta de destilação binária</a>
-        <a href="#/destilacao/internos">Pratos ou recheio?</a>
+      <nav class="subnav" aria-label="Textos de Destilação">
+        <a href="#/destilacao/introducao">1. Introdução</a>
+        <a href="#/destilacao/metodos">2. Métodos de cálculo</a>
+        <a href="#/destilacao/diagrama">3. Diagrama interativo</a>
+        <a href="#/destilacao/ferramenta">4. Ferramenta de destilação binária</a>
+        <a href="#/destilacao/internos">5. Pratos ou recheio?</a>
+        <a href="#/destilacao/referencias">6. Referências</a>
       </nav>
     </div>
 
@@ -488,6 +495,15 @@ footer.site{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut
         <a href="#/"><small>Voltar</small>← Página inicial</a>
         <a href="#/psicrometria"><small>Próximo tema</small>Psicrometria →</a>
       </div>
+    </section>
+
+    <section class="wrap topic-panel" id="destReferencias" aria-labelledby="destReferenciasTitulo" hidden>
+      <h2 id="destReferenciasTitulo">Referências</h2>
+      <p>GEANKOPLIS, C. J. et al. <i>Transport Processes and Separation Process Principles</i>. Capítulos de destilação: equilíbrio líquido-vapor, método de McCabe-Thiele, eficiência de pratos e dimensionamento da coluna.</p>
+      <p>McCABE, W. L.; SMITH, J. C.; HARRIOTT, P. <i>Unit Operations of Chemical Engineering</i>. Capítulo de destilação: estágios de equilíbrio, refluxo e operação de colunas.</p>
+      <p>KISTER, H. Z. <i>Distillation Design</i>. Projeto de colunas de destilação, internos, capacidade, eficiência e operação.</p>
+      <p>SEADER, J. D.; HENLEY, E. J.; ROPER, D. K. <i>Separation Process Principles</i>. Capítulos de destilação binária e multicomponente, métodos gráficos e cálculos por estágios.</p>
+      <p>AZEVEDO, E. G.; ALVES, A. M. <i>Engenharia de Processos de Separação</i>. Capítulos de destilação súbita, destilação por andares de misturas binárias e multicomponentes e destilação descontínua.</p>
     </section>
   </div>
 </main>
@@ -688,21 +704,43 @@ TEMAS.forEach(function(t){
 
 /* pagina de um tema */
 var topicView = document.getElementById("topicView");
-function renderTopic(t, index){
+function renderTopic(t, index, sub){
   var prev = TEMAS[index - 1], next = TEMAS[index + 1];
+  var links, panels;
+  function nav(items){
+    return "<nav class='subnav' aria-label='Textos de " + t.nome + "'>" + items.map(function(item, i){
+      return "<a href='#/" + t.id + "/" + item[0] + "'" + (sub === item[0] ? " aria-current='page'" : "") + ">" + (i + 1) + ". " + item[1] + "</a>";
+    }).join("") + "</nav>";
+  }
+  function panel(id, html){
+    return "<section class='topic-panel' data-panel='" + id + "'" + (sub === id ? "" : " hidden") + ">" + html + "</section>";
+  }
+  if (t.id === "trocadores") {
+    links = nav([["mldt", "Média logarítmica das diferenças de temperatura (MLDT)"], ["ntu", "Método da efetividade-NUT"], ["problemas", "Problemas resolvidos"]]);
+    panels = panel("problemas",
+        "<div class='topic-grid'>" +
+          "<div><h2>Relação central</h2><span class='eq'>" + t.eq + "</span>" +
+          "<p style='margin-top:22px'><a class='btn primary' href='https://m.youtube.com/c/EngenhariadeProcessosdescomplicada' target='_blank' rel='noopener'>Ver os vídeos no YouTube</a></p></div>" +
+          "<div><h2>Ordem de estudo</h2><ol class='steps'>" +
+            t.passos.map(function(p){ return "<li>" + p + "</li>"; }).join("") +
+          "</ol></div>" +
+        "</div>") +
+      "<div id='hxExtra'>" + (t.extra || "") + "</div>";
+  } else {
+    links = nav([["introducao", "Introdução"], ["relacao", "Relação central"], ["ordem", "Ordem de estudo"]]);
+    panels =
+      panel("introducao", "<h2>Introdução</h2><p>" + t.detalhe + "</p>") +
+      panel("relacao", "<h2>Relação central</h2><span class='eq'>" + t.eq + "</span>") +
+      panel("ordem", "<h2>Ordem de estudo</h2><ol class='steps'>" +
+        t.passos.map(function(p){ return "<li>" + p + "</li>"; }).join("") +
+        "</ol><p style='margin-top:22px'><a class='btn primary' href='https://m.youtube.com/c/EngenhariadeProcessosdescomplicada' target='_blank' rel='noopener'>Ver os vídeos no YouTube</a></p>");
+  }
   topicView.innerHTML =
     "<div class='wrap'>" +
       "<p class='crumb'><a href='#/'>Início</a> <span aria-hidden='true'>/</span> <a href='#temas'>Temas</a> <span aria-hidden='true'>/</span> <span>" + t.nome + "</span></p>" +
       "<div class='page-head'><span class='tag'>" + t.tag + "</span>" +
-      "<h1 tabindex='-1' id='topicTitle'>" + t.nome + "</h1><p>" + t.detalhe + "</p></div>" +
-      "<div class='topic-grid'>" +
-        "<div><h2>Relação central</h2><span class='eq'>" + t.eq + "</span>" +
-        "<p style='margin-top:22px'><a class='btn primary' href='https://m.youtube.com/c/EngenhariadeProcessosdescomplicada' target='_blank' rel='noopener'>Ver os vídeos no YouTube</a></p></div>" +
-        "<div><h2>Ordem de estudo</h2><ol class='steps'>" +
-          t.passos.map(function(p){ return "<li>" + p + "</li>"; }).join("") +
-        "</ol></div>" +
-      "</div>" +
-      (t.extra || "") +
+      "<h1 tabindex='-1' id='topicTitle'>" + t.nome + "</h1></div>" +
+      links + panels +
       "<div class='nextprev'>" +
         (prev ? "<a href='#/" + prev.id + "'><small>Tema anterior</small>← " + prev.nome + "</a>"
               : "<a href='#/'><small>Voltar</small>← Página inicial</a>") +
@@ -710,6 +748,11 @@ function renderTopic(t, index){
               : "<a href='#/'><small>Voltar</small>Página inicial →</a>") +
       "</div>" +
     "</div>";
+  if (t.id === "trocadores") {
+    var lm = topicView.querySelector(".lmtd"), nt = topicView.querySelector(".ntu");
+    if (lm) lm.style.display = sub === "mldt" ? "" : "none";
+    if (nt) nt.style.display = sub === "ntu" ? "" : "none";
+  }
 }
 
 /* navegacao entre paginas pelo endereco (hash) */
@@ -742,13 +785,12 @@ function route(){
     show(destView);
     document.title = "Destilação — " + BASE_TITLE;
     drawMT(parseFloat(slider.value));
-    if (sub) { scrollToId(sub); }
-    else if (!firstRoute) { jumpTo(0); }
+    if (!firstRoute) { jumpTo(0); }
   } else {
     var index = -1;
     TEMAS.forEach(function(t, i){ if (t.id === page) index = i; });
     if (index === -1) { show(homeView); document.title = BASE_TITLE; return; }
-    renderTopic(TEMAS[index], index);
+    renderTopic(TEMAS[index], index, sub);
     show(topicView);
     document.title = TEMAS[index].nome + " — " + BASE_TITLE;
     if (!firstRoute) jumpTo(0);
@@ -856,41 +898,30 @@ route();
 </script><script>
 (function(){
  function apply(){
-  var parts=(location.hash||'').replace(/^#\/?/,'').split('/');
-  var met=document.getElementById('metodos'), int=document.getElementById('internos'), fer=document.getElementById('ferramenta'), dia=document.getElementById('diagrama');
+  var parts=(location.hash||'').replace(/^#\/?/,'').split('/').filter(Boolean);
+  var sub=parts[0]==='destilacao' ? (parts[1]||'') : '';
+  if(parts[0]==='internos'||parts[0]==='ferramenta') sub=parts[0];
+  var intro=document.getElementById('destIntro'), met=document.getElementById('metodos'), int=document.getElementById('internos'), refs=document.getElementById('destReferencias');
   if(!met) return;
-  met.style.display=''; int.style.display=''; fer.style.display=''; if(dia)dia.style.display='';
-  if(parts[0]==='destilacao'&&parts[1]==='ferramenta'){ int.style.display='none'; if(dia)dia.style.display='none';
-    [].slice.call(met.children).forEach(function(c){ if(c!==fer && !c.contains(fer)) c.style.display='none'; else c.style.display=''; });
-  } else if(parts[0]==='destilacao'&&parts[1]==='internos'){ met.style.display='none'; }
-  else if(parts[0]==='destilacao'){ int.style.display='none'; }
+  var secHead=met.querySelector('.sec-head'), methods=met.querySelector('.methods'), lab=document.getElementById('diagrama');
+  var diagramPanel=lab ? lab.querySelector('.panel:not(.tool)') : null;
+  var fer=document.getElementById('ferramenta'), note=met.querySelector('.tool-note');
+  intro.hidden=sub!=='introducao';
+  met.style.display=(sub==='metodos'||sub==='diagrama'||sub==='ferramenta')?'':'none';
+  int.style.display=sub==='internos'?'':'none';
+  if(refs) refs.hidden=sub!=='referencias';
+  if(secHead) secHead.style.display=sub==='metodos'?'':'none';
+  if(methods) methods.style.display=sub==='metodos'?'':'none';
+  if(lab) lab.style.display=(sub==='diagrama'||sub==='ferramenta')?'':'none';
+  if(diagramPanel) diagramPanel.style.display=sub==='diagrama'?'':'none';
+  if(fer) fer.style.display=sub==='ferramenta'?'':'none';
+  if(note) note.style.display=sub==='ferramenta'?'':'none';
+  document.querySelectorAll('#destView .subnav a').forEach(function(a){
+    if(a.getAttribute('href')==='#/destilacao/'+sub) a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  });
  }
- window.addEventListener('hashchange',function(){setTimeout(apply,50);}); setTimeout(apply,50);
-})();
-</script><script>
-(function(){
- function apply(){
-  if(!location.hash.includes('trocadores')) return;
-  var view=document.getElementById('topicView'); if(!view||view.hidden) return;
-  var lm=view.querySelector('.lmtd'), nt=view.querySelector('.ntu');
-  if(!lm||view.querySelector('.hx-menu')) { if(lm) toggle(); return; }
-  var menu=document.createElement('nav'); menu.className='hx-menu subnav';
-  menu.innerHTML='<a href="#" data-hx="mldt">1. Média logarítmica</a> <a href="#" data-hx="ntu">2. Método da efetividade-NUT</a> <a href="#" data-hx="videos">3. Problemas resolvidos</a>';
-  lm.parentNode.insertBefore(menu,lm);
-  window.__hx='none';
-  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();window.__hx=a.dataset.hx;toggle();});});
-  toggle();
-  function toggle(){
-   var vids=[].slice.call(view.querySelectorAll('.topic-grid'));
-   lm.style.display=window.__hx==='mldt'?'':'none';
-   if(nt)nt.style.display=window.__hx==='ntu'?'':'none';
-   vids.forEach(function(v){v.style.display=window.__hx==='videos'?'':'none';});
-  }
-  window.__hxToggle=toggle;
- }
- function toggle(){ if(window.__hxToggle)window.__hxToggle(); }
- window.addEventListener('hashchange',function(){setTimeout(apply,80);}); setTimeout(apply,80);
- new MutationObserver(function(){setTimeout(apply,30);}).observe(document.body,{childList:true,subtree:true});
+ window.addEventListener('hashchange',function(){setTimeout(apply,0);}); apply();
 })();
 </script><script>
 (function(){
