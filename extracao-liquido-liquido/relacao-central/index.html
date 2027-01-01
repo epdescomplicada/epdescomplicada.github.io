@@ -312,13 +312,31 @@ footer.site{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut
 .eq,.eq *,.eq-block,.eq-block *,.var,sub,sup,svg .var,svg .var text,svg .var tspan{font-family:'Cambria Math',Cambria,serif;font-style:normal}svg text,svg tspan{font-style:normal}i.termo{font-style:italic}
 .topic-panel h2{margin-top:6px}.subnav{margin-bottom:10px}#metodos,#internos{padding-top:14px}#metodos .sec-head,#internos .sec-head{margin-top:10px}.topic-panel ul{color:var(--muted);line-height:1.55}
 
-.eq-stack-numbered{display:grid;gap:6px;text-align:left;min-width:min(520px,100%)}
+/* Todas as equações centralizadas: numeradas, empilhadas, exemplos e relação central */
+.eq-block{text-align:center;box-sizing:border-box;max-width:100%}
+.eq-block>span{text-align:center;min-width:0}
+.eq-numbered>span:first-child{text-align:center;min-width:0}
+.eq-stack{display:grid;gap:6px;text-align:center;justify-items:center;width:100%}
+.eq-stack>span{text-align:center;max-width:100%}
+.eq-stack-numbered{display:grid;gap:6px;text-align:center;width:100%;min-width:min(520px,100%);justify-items:stretch}
 .eq-line{display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px}
+.eq-line>span:first-child{text-align:center;min-width:0}
 .eq-line>.eq-num{color:var(--muted);font-size:.92rem}
+.rel .eq-block{text-align:center}
+@media (max-width:640px){
+.eq-block{font-size:.9rem;padding:12px 6px}
+.eq-block:has(.eq-stack-numbered),.eq-block:has(.eq-stack){font-size:.84rem;padding:12px 6px}
+.eq-line{gap:8px}
+.eq-block .frac{margin:0 .08em;max-width:100%}
+.eq-block .frac>span{padding:0 .22em;white-space:normal}
+}
 .areas-intro{color:var(--muted);margin:0 0 16px;max-width:34em}
 .areas-list{display:grid;gap:16px}
 .area-item{display:grid;gap:6px;justify-items:start}
 .area-item p{margin:0;color:var(--muted);font-size:.95rem;max-width:34em}
+.para-saber-mais{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:18px 0}
+.para-saber-mais h3{margin:0 0 8px}
+.para-saber-mais p{margin:0}
 </style>
 </head>
 <body>
