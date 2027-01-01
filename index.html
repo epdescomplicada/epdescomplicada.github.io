@@ -408,7 +408,7 @@ footer.site{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut
         <h1 tabindex="-1" id="destTitle">Destilação</h1>
         <div id="destIntro" class="topic-panel" hidden>
           <h2>Introdução</h2>
-          <p>Da explicação geral da destilação à resolução de problemas: equilíbrio líquido-vapor, métodos de McCabe-Thiele e de Ponchon-Savarit para estimar estágios, e a escolha entre pratos e recheio.</p>
+          <p>A destilação é uma operação de separação baseada na diferença de volatilidade entre os componentes de uma mistura. Ao ferver parcialmente a mistura, o vapor formado é mais rico no componente mais volátil; ao condensar esse vapor e repetir o contato entre líquido e vapor em vários estágios, obtém-se um destilado rico no componente leve e um produto de fundo rico no componente pesado.</p><p>Na mistura binária, <i>x</i> é a fração molar do componente mais volátil no líquido, <i>y</i> é a fração molar desse componente no vapor em equilíbrio com o líquido e <i>α</i> é a volatilidade relativa. Quanto maior o <i>α</i>, mais fácil é a separação. Os métodos de McCabe-Thiele e de Ponchon-Savarit estimam quantos estágios de equilíbrio são necessários.</p>
           <p><span class="eq">y = α·x / (1 + (α − 1)·x)</span></p>
           <p style="margin-top:22px; display:flex; flex-wrap:wrap; gap:10px"><a class="btn primary" href="https://www.youtube.com/playlist?list=PLsqyc_Q78CdjxMmP59TsEIp_T1NQ65dkk" target="_blank" rel="noopener">Playlist: Destilação flash</a> <a class="btn primary" href="https://www.youtube.com/playlist?list=PLsqyc_Q78Cdi_aWW4f7WgTli7zgo_2nCd" target="_blank" rel="noopener">Playlist: Destilação diferencial</a> <a class="btn primary" href="https://www.youtube.com/playlist?list=PLsqyc_Q78Cdj3SjT0Tm5yWvm-gYfT5Za6" target="_blank" rel="noopener">Playlist: Destilação contínua</a></p>
         </div>
@@ -528,12 +528,12 @@ var TEMAS = [
   { id:"psicrometria", playlist:"https://www.youtube.com/playlist?list=PLsqyc_Q78Cdi3iR66VKqVQcYRE5dtO1Vk", n:"02", nome:"Psicrometria", tag:"Carta psicrométrica",
     resumo:"Ar úmido, umidade relativa e leitura da carta psicrométrica.",
     eq:"ϕ = pᵥ / pˢᵃᵗ",
-    detalhe:"Umidade relativa não é quantidade de água no ar: é a razão entre a pressão parcial do vapor e a pressão de saturação na mesma temperatura. A página organiza os vídeos da carta psicrométrica e dos problemas resolvidos.",
+    detalhe:"A psicrometria estuda as misturas de ar e vapor de água e as operações em que o ar é aquecido, resfriado, umidificado ou desumidificado, como secagem, torres de resfriamento e climatização. As variáveis centrais são a temperatura, a umidade absoluta, a umidade relativa e a entalpia do ar úmido, reunidas na carta psicrométrica. Umidade relativa, ϕ, não é quantidade de água no ar: é a razão entre a pressão parcial do vapor, pᵥ, e a pressão de saturação, pˢᵃᵗ, na mesma temperatura.",
     passos:["Variáveis psicrométricas","Como ler a carta psicrométrica","Problemas resolvidos passo a passo"] },
   { id:"extracao", playlist:"https://www.youtube.com/playlist?list=PLsqyc_Q78CdgSuEUk-8wqnFo2PQURvwLl", n:"03", nome:"Extração líquido-líquido", tag:"Diagramas ternários",
     resumo:"Diagramas ternários, linha de equilíbrio e linhas de amarração.",
     eq:"extrato + refinado = alimentação + solvente",
-    detalhe:"Como ler o diagrama ternário, traçar linhas de amarração e contar estágios de extração em contracorrente, na ordem dos vídeos do canal.",
+    detalhe:"A extração líquido-líquido é uma operação de separação em que um solvente é colocado em contato com uma mistura líquida para retirar dela, preferencialmente, um dos componentes. Formam-se duas fases líquidas: o extrato, rico no solvente e no componente extraído, e o refinado, pobre nesse componente. O equilíbrio entre as fases é representado no diagrama ternário, com a curva binodal e as linhas de amarração, e os estágios de contato são contados como em outras operações em contracorrente.",
     passos:["Diagramas ternários e curva binodal","Linhas de amarração","Problemas resolvidos de extração"] },
   { id:"trocadores", playlist:"https://www.youtube.com/playlist?list=PLsqyc_Q78CdhTj8u7Ki4lfcLkQMSwCWP0", n:"04", nome:"Trocadores de calor", tag:"Problemas resolvidos",
     resumo:"Média logarítmica e dimensionamento.",
@@ -644,53 +644,61 @@ var TEMAS = [
 <p>ÇENGEL, Y. A.; GHAJAR, A. J. <i>Transferência de Calor e Massa: uma abordagem prática</i>. Capítulo de trocadores de calor: exemplos resolvidos e aplicações.</p>
 </div>
 <div class="ntu">
-        <div class="sec-head">
-          <h2>Método da efetividade-NUT</h2>
-          <p>Quando as temperaturas de saída não são conhecidas, a média logarítmica pede tentativas. O método da efetividade resolve direto: ele compara a taxa de calor real com a maior taxa de calor possível no trocador.</p>
-        </div>
-        <div class="ntu-grid">
-          <div class="ntu-card">
-            <h3>Efetividade</h3>
-            <div class="eq-block"><i>ε</i> = <span class="frac"><span><i>q</i></span><span><i>q</i><sub>máx</sub></span></span></div>
-            <div class="eq-block"><i>q</i><sub>máx</sub> = <i>C</i><sub>mín</sub> (<i>T</i><sub>q,ent</sub> − <i>T</i><sub>f,ent</sub>)</div>
-            <p><i>T</i><sub>q,ent</sub> é a temperatura de entrada do fluido quente e <i>T</i><sub>f,ent</sub>, a do fluido frio. A efetividade fica entre 0 e 1.</p>
-          </div>
-          <div class="ntu-card">
-            <h3>Número de unidades de transferência</h3>
-            <div class="eq-block">NUT = <span class="frac"><span><i>U</i> <i>A</i></span><span><i>C</i><sub>mín</sub></span></span></div>
-            <p>O NUT mede o tamanho do trocador: quanto maior o produto <i>U</i> <i>A</i> em relação a <i>C</i><sub>mín</sub>, mais perto o trocador chega do máximo possível.</p>
-          </div>
-          <div class="ntu-card">
-            <h3>Razão de capacidades</h3>
-            <div class="eq-block"><i>C</i><sub>r</sub> = <span class="frac"><span><i>C</i><sub>mín</sub></span><span><i>C</i><sub>máx</sub></span></span></div>
-            <p>Para cada fluido, <i>C</i> = <i>ṁ</i> <i>c</i><sub>p</sub>. <i>C</i><sub>mín</sub> é o menor dos dois valores e <i>C</i><sub>máx</sub>, o maior. Por isso, <i>C</i><sub>r</sub> fica entre 0 e 1.</p>
-          </div>
-        </div>
-        <div class="ntu-rels">
-          <h3>A efetividade em função do NUT e de <i>C</i><sub>r</sub></h3>
-          <div class="rel">
-            <div><b>Contracorrente</b><span>Os fluidos entram por lados opostos. Vale para <i>C</i><sub>r</sub> &lt; 1.</span></div>
-            <div class="eq-block"><i>ε</i> = <span class="frac"><span>1 − exp[−NUT (1 − <i>C</i><sub>r</sub>)]</span><span>1 − <i>C</i><sub>r</sub> exp[−NUT (1 − <i>C</i><sub>r</sub>)]</span></span></div>
-          </div>
-          <div class="rel">
-            <div><b>Contracorrente com <i>C</i><sub>r</sub> = 1</b><span>Os dois fluidos têm a mesma capacidade térmica.</span></div>
-            <div class="eq-block"><i>ε</i> = <span class="frac"><span>NUT</span><span>1 + NUT</span></span></div>
-          </div>
-          <div class="rel">
-            <div><b>Paralelo</b><span>Os fluidos entram pelo mesmo lado e escoam no mesmo sentido.</span></div>
-            <div class="eq-block"><i>ε</i> = <span class="frac"><span>1 − exp[−NUT (1 + <i>C</i><sub>r</sub>)]</span><span>1 + <i>C</i><sub>r</sub></span></span></div>
-          </div>
-          <div class="rel">
-            <div><b>Mudança de fase</b><span>Um fluido condensa ou evapora, com temperatura constante. Nesse caso, <i>C</i><sub>máx</sub> tende ao infinito e <i>C</i><sub>r</sub> = 0, em qualquer arranjo.</span></div>
-            <div class="eq-block"><i>ε</i> = 1 − exp(−NUT)</div>
-          </div>
-        </div>
-        <p class="ntu-note">Com a efetividade calculada, a taxa de calor sai direto: <i>q</i> = <i>ε</i> <i>C</i><sub>mín</sub> (<i>T</i><sub>q,ent</sub> − <i>T</i><sub>f,ent</sub>). Depois, o balanço de energia em cada fluido dá as temperaturas de saída.</p>
-      </div>` },
+<div class="sec-head"><h2>Método da efetividade-NUT</h2>
+<p>Quando a área do trocador é conhecida e as temperaturas de saída não são, este método resolve direto, sem tentativa e erro.</p></div>
+<nav class="mldt-nav" style="display:flex;flex-wrap:wrap;gap:8px;margin:14px 0">
+<a href="#nut-1">O que é</a><a href="#nut-2">Quando usar</a><a href="#nut-3">Passo a passo</a><a href="#nut-4">Relações por arranjo</a><a href="#nut-5">Exemplo</a><a href="#nut-6">Referências</a></nav>
+<h3 class="nut-part" id="nut-1">O que é a efetividade</h3>
+<p>A efetividade, <i>ε</i>, compara a taxa de calor real do trocador com a maior taxa de calor que ele poderia transferir:</p>
+<div class="eq-block"><span class="eq-stack"><span><i>ε</i> = <span class="frac"><span><i>q</i></span><span><i>q</i><sub>máx</sub></span></span></span><span><i>q</i><sub>máx</sub> = <i>C</i><sub>mín</sub> (<i>T</i><sub>q,ent</sub> − <i>T</i><sub>f,ent</sub>)</span></span></div>
+<p>Para cada fluido, a capacidade térmica é <i>C</i> = <i>ṁ</i> <i>c</i><sub>p</sub>. <i>C</i><sub>mín</sub> é o menor valor entre os dois fluidos e <i>C</i><sub>máx</sub> é o maior. O máximo ocorre quando o fluido de <i>C</i><sub>mín</sub> sai na temperatura de entrada do outro fluido. Por isso, <i>ε</i> fica entre 0 e 1.</p>
+<p>A razão de capacidades e o número de unidades de transferência são:</p>
+<div class="eq-block"><span class="eq-stack"><span><i>C</i><sub>r</sub> = <span class="frac"><span><i>C</i><sub>mín</sub></span><span><i>C</i><sub>máx</sub></span></span></span><span>NUT = <span class="frac"><span><i>U</i> <i>A</i></span><span><i>C</i><sub>mín</sub></span></span></span></span></div>
+<p>O NUT mede o tamanho do trocador em relação à capacidade térmica menor. Quanto maior o NUT, maior a efetividade, até o limite do arranjo.</p>
+<h3 class="nut-part" id="nut-2">Quando usar este método</h3>
+<p>Use a média logarítmica das diferenças de temperatura quando as temperaturas de saída são conhecidas, ou quando a taxa de calor é conhecida, e a incógnita é a área.</p>
+<p>Use o método da efetividade-NUT quando a área e as temperaturas de entrada são conhecidas e as incógnitas são a taxa de calor e as temperaturas de saída. Nesse caso, a média logarítmica pediria tentativa, porque as diferenças nas extremidades dependem das saídas desconhecidas.</p>
+<p>O método também pode ser usado ao contrário: dada a efetividade desejada, obtém-se o NUT pela relação do arranjo e, depois, a área por <i>A</i> = NUT <i>C</i><sub>mín</sub>/<i>U</i>.</p>
+<h3 class="nut-part" id="nut-3">Passo a passo</h3>
+<ol class="steps">
+<li>Calcule <i>C</i><sub>q</sub> = <i>ṁ</i><sub>q</sub> <i>c</i><sub>p,q</sub> e <i>C</i><sub>f</sub> = <i>ṁ</i><sub>f</sub> <i>c</i><sub>p,f</sub>.</li>
+<li>Identifique <i>C</i><sub>mín</sub>, <i>C</i><sub>máx</sub> e <i>C</i><sub>r</sub> = <i>C</i><sub>mín</sub>/<i>C</i><sub>máx</sub>.</li>
+<li>Calcule NUT = <i>U</i> <i>A</i>/<i>C</i><sub>mín</sub>.</li>
+<li>Escolha a relação do arranjo e calcule <i>ε</i>.</li>
+<li>Calcule <i>q</i> = <i>ε</i> <i>C</i><sub>mín</sub> (<i>T</i><sub>q,ent</sub> − <i>T</i><sub>f,ent</sub>).</li>
+<li>Feche com o balanço de energia em cada fluido para obter as temperaturas de saída.</li>
+</ol>
+<div class="eq-block"><span class="eq-stack"><span><i>T</i><sub>q,sai</sub> = <i>T</i><sub>q,ent</sub> − <span class="frac"><span><i>q</i></span><span><i>C</i><sub>q</sub></span></span></span><span><i>T</i><sub>f,sai</sub> = <i>T</i><sub>f,ent</sub> + <span class="frac"><span><i>q</i></span><span><i>C</i><sub>f</sub></span></span></span></span></div>
+<p>Confira o resultado: <i>ε</i> deve ficar entre 0 e 1, as temperaturas de saída devem ficar entre as de entrada e o fluido de <i>C</i><sub>mín</sub> deve ter a maior variação de temperatura.</p>
+<h3 class="nut-part" id="nut-4">Relações por arranjo</h3>
+<p><b>Contracorrente</b>, para <i>C</i><sub>r</sub> menor que 1:</p>
+<div class="eq-block"><i>ε</i> = <span class="frac"><span>1 − exp[−NUT (1 − <i>C</i><sub>r</sub>)]</span><span>1 − <i>C</i><sub>r</sub> exp[−NUT (1 − <i>C</i><sub>r</sub>)]</span></span></div>
+<p><b>Contracorrente com <i>C</i><sub>r</sub> = 1:</b></p>
+<div class="eq-block"><i>ε</i> = <span class="frac"><span>NUT</span><span>1 + NUT</span></span></div>
+<p>Em contracorrente, quando o NUT cresce, <i>ε</i> tende a 1.</p>
+<p><b>Paralelo:</b></p>
+<div class="eq-block"><i>ε</i> = <span class="frac"><span>1 − exp[−NUT (1 + <i>C</i><sub>r</sub>)]</span><span>1 + <i>C</i><sub>r</sub></span></span></div>
+<p>Em paralelo, quando o NUT cresce, <i>ε</i> tende a 1/(1 + <i>C</i><sub>r</sub>), porque os dois fluidos saem, no limite, na mesma temperatura.</p>
+<p><b>Casco e tubos, 1 passe no casco e número par de passes nos tubos.</b> Primeiro, <i>S</i> = √(<i>C</i><sub>r</sub>² + 1). Depois:</p>
+<div class="eq-block"><span class="eq-stack"><span><i>ε</i> = <span class="frac"><span>2</span><span>1 + <i>C</i><sub>r</sub> + <i>S</i> <i>R</i></span></span></span><span><i>R</i> = <span class="frac"><span>1 + exp(−NUT <i>S</i>)</span><span>1 − exp(−NUT <i>S</i>)</span></span></span></span></div>
+<p><b>Mudança de fase.</b> Um fluido condensa ou evapora com temperatura constante. Nesse caso, <i>C</i><sub>máx</sub> tende ao infinito, <i>C</i><sub>r</sub> = 0 e a relação vale para qualquer arranjo:</p>
+<div class="eq-block"><i>ε</i> = 1 − exp(−NUT)</div>
+<h3 class="nut-part" id="nut-5">Exemplo</h3>
+<p>É o mesmo trocador do exemplo da média logarítmica, agora com a área conhecida e as temperaturas de saída desconhecidas. Água quente a 1,5 kg/s entra a 100 °C. Água fria a 2,0 kg/s entra a 20 °C. <i>U</i> = 850 W/(m² °C), <i>A</i> = 7,4 m², <i>c</i><sub>p</sub> = 4180 J/(kg °C) nas duas correntes e o arranjo é casco e tubos com 1 passe no casco e 2 passes nos tubos.</p>
+<div class="eq-block"><span class="eq-stack"><span><i>C</i><sub>q</sub> = <i>ṁ</i><sub>q</sub> <i>c</i><sub>p</sub> = 1,5 (4180) = 6270 W/K</span><span><i>C</i><sub>f</sub> = <i>ṁ</i><sub>f</sub> <i>c</i><sub>p</sub> = 2,0 (4180) = 8360 W/K</span><span><i>C</i><sub>mín</sub> = 6270 W/K</span><span><i>C</i><sub>r</sub> = <span class="frac"><span><i>C</i><sub>mín</sub></span><span><i>C</i><sub>máx</sub></span></span> = <span class="frac"><span>6270</span><span>8360</span></span> = 0,75</span><span>NUT = <span class="frac"><span><i>U</i> <i>A</i></span><span><i>C</i><sub>mín</sub></span></span> = <span class="frac"><span>850 (7,4)</span><span>6270</span></span> = 1,00</span></span></div>
+<p>Com <i>C</i><sub>r</sub> = 0,75, tem-se <i>S</i> = √(0,75² + 1) = 1,25. Pela relação do casco e tubos:</p>
+<div class="eq-block"><span class="eq-stack"><span><i>ε</i> = 0,50</span><span><i>q</i> = <i>ε</i> <i>C</i><sub>mín</sub> (<i>T</i><sub>q,ent</sub> − <i>T</i><sub>f,ent</sub>)</span><span><i>q</i> = 0,50 (6270) (100 − 20) = 250.800 W</span></span></div>
+<p>Agora o balanço em cada fluido dá as temperaturas de saída:</p>
+<div class="eq-block"><span class="eq-stack"><span><i>T</i><sub>q,sai</sub> = <i>T</i><sub>q,ent</sub> − <span class="frac"><span><i>q</i></span><span><i>C</i><sub>q</sub></span></span> = 100 − <span class="frac"><span>250.800</span><span>6270</span></span> = 60 °C</span><span><i>T</i><sub>f,sai</sub> = <i>T</i><sub>f,ent</sub> + <span class="frac"><span><i>q</i></span><span><i>C</i><sub>f</sub></span></span> = 20 + <span class="frac"><span>250.800</span><span>8360</span></span> = 50 °C</span></span></div>
+<p>São as mesmas temperaturas de saída do exemplo da média logarítmica. Lá, as saídas eram conhecidas e a incógnita era a área. Aqui, a área é conhecida e as saídas são a incógnita.</p>
+<h3 class="nut-part" id="nut-6">Referências</h3>
+<p>INCROPERA, F. P. et al. <i>Fundamentos de Transferência de Calor e de Massa</i>. Capítulo de trocadores de calor: método da efetividade-NUT, relações por arranjo e gráficos.</p>
+<p>ÇENGEL, Y. A.; GHAJAR, A. J. <i>Transferência de Calor e Massa: uma abordagem prática</i>. Capítulo de trocadores de calor: exemplos resolvidos e aplicações.</p>
+</div>` },
   { id:"evaporacao", playlist:"https://www.youtube.com/playlist?list=PLsqyc_Q78CdhzITMaHc9rAS_RgBxRXyab", n:"05", nome:"Evaporação", tag:"Problemas resolvidos",
     resumo:"Evaporadores de simples e múltiplo efeito, balanços de massa e energia.",
     eq:"F = L + V",
-    detalhe:"Concentração de soluções por evaporação: balanços de massa e energia, economia de vapor e os problemas resolvidos do canal.",
+    detalhe:"A evaporação é a operação de concentrar uma solução pela vaporização de parte do solvente, em geral a água, com fornecimento de calor. O produto é a solução concentrada e o vapor retirado pode ser condensado ou aproveitado em outro efeito. Os cálculos partem dos balanços de massa e de energia: para um soluto não volátil, F xF = L xL, em que F é a alimentação, L é a solução concentrada e x é a fração mássica do soluto. Entram ainda a elevação do ponto de ebulição e a economia de vapor.",
     passos:["Balanços de massa e energia","Simples e múltiplo efeito","Problemas resolvidos"] }
 ];
 
@@ -735,7 +743,7 @@ function renderArea(){
 /* pagina de um tema */
 var topicView = document.getElementById("topicView");
 function renderTopic(t, index, sub){
-  if (!sub) sub = t.id === "trocadores" ? "mldt" : "introducao";
+  if (!sub) sub = "introducao";
   var prev = TEMAS[index - 1], next = TEMAS[index + 1];
   var links, panels;
   function nav(items){
@@ -747,8 +755,12 @@ function renderTopic(t, index, sub){
     return "<section class='topic-panel' data-panel='" + id + "'" + (sub === id ? "" : " hidden") + ">" + html + "</section>";
   }
   if (t.id === "trocadores") {
-    links = nav([["mldt", "Média logarítmica das diferenças de temperatura (MLDT)"], ["ntu", "Método da efetividade-NUT"], ["problemas", "Problemas resolvidos"]]);
-    panels = panel("problemas",
+    links = nav([["introducao", "Introdução"], ["mldt", "Média logarítmica das diferenças de temperatura (MLDT)"], ["ntu", "Método da efetividade-NUT"], ["problemas", "Problemas resolvidos"]]);
+    panels = panel("introducao",
+        "<h2>O que são trocadores de calor</h2>" +
+        "<p>Trocadores de calor são equipamentos em que calor passa de um fluido quente para um fluido frio, em geral separados por uma parede metálica, sem que os fluidos se misturem. Eles aquecem, resfriam, condensam e evaporam correntes em praticamente todo processo industrial, e também recuperam calor de uma corrente para outra, reduzindo o consumo de utilidades.</p>" +
+        "<p>Os arranjos mais comuns são o casco e tubos, com um fluido dentro dos tubos e o outro ao redor deles, dentro do casco, e os trocadores de placas. O cálculo central é relacionar a taxa de calor, o coeficiente global de transferência de calor, a área e a diferença de temperatura entre os fluidos. Dois métodos fazem isso: a média logarítmica das diferenças de temperatura, quando as temperaturas de saída são conhecidas, e o método da efetividade-NUT, quando a área é conhecida e as saídas são a incógnita.</p>") +
+      panel("problemas",
         "<div class='topic-grid'>" +
           "<div><h2>Relação central</h2><span class='eq'>" + t.eq + "</span>" +
           "<p style='margin-top:22px'><a class='btn primary' href='" + t.playlist + "' target='_blank' rel='noopener'>Ver a playlist no YouTube</a></p></div>" +
@@ -922,10 +934,10 @@ route();
 <script>
 (function(){
  var root=document.querySelector('.mldt'); if(!root) return;
- var heads=[].slice.call(root.querySelectorAll('h3[id^="mldt-"]'));
+ var heads=[].slice.call(root.querySelectorAll('h3[id^="mldt-"],h3.nut-part'));
  var groups=heads.map(function(h){var d=document.createElement('div');d.className='mldt-panel';d.id=h.id+'-panel';h.parentNode.insertBefore(d,h);var n=h;while(n&&!(n.tagName==='H3'&&n!==h)){var nx=n.nextSibling;d.appendChild(n);n=nx;}return d;});
  function show(id){groups.forEach(function(g){g.style.display=(g.id===id+'-panel')?'':'none';});}
- root.querySelectorAll('nav a[href^="#mldt-"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();show(a.getAttribute('href').slice(1));root.scrollIntoView();});});
+ root.querySelectorAll('nav a[href^="#mldt-"],nav a[href^="#nut-"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();show(a.getAttribute('href').slice(1));root.scrollIntoView();});});
  show('mldt-1');
 })();
 </script><script>
@@ -960,13 +972,13 @@ route();
 (function(){
  function setup(root){
   if(!root||root.dataset.mldtReady) return; root.dataset.mldtReady='1';
-  var heads=[].slice.call(root.querySelectorAll('h3[id^="mldt-"]'));
+  var heads=[].slice.call(root.querySelectorAll('h3[id^="mldt-"],h3.nut-part'));
   var groups=heads.map(function(h){var d=document.createElement('div');d.className='mldt-panel';d.id=h.id+'-panel';h.parentNode.insertBefore(d,h);var n=h;while(n&&!(n.tagName==='H3'&&n!==h)){var nx=n.nextSibling;d.appendChild(n);n=nx;}return d;});
   function show(id){groups.forEach(function(g){g.style.display=(g.id===id+'-panel')?'':'none';});}
-  root.querySelectorAll('nav a[href^="#mldt-"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();show(a.getAttribute('href').slice(1));});});
-  show('mldt-1');
+  root.querySelectorAll('nav a[href^="#mldt-"],nav a[href^="#nut-"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();show(a.getAttribute('href').slice(1));});});
+  show(heads[0].id);
  }
- function scan(){document.querySelectorAll('.mldt').forEach(setup);}
+ function scan(){document.querySelectorAll('.mldt,.ntu').forEach(setup);}
  new MutationObserver(scan).observe(document.body,{childList:true,subtree:true}); scan();
 })();
 </script><script data-goatcounter="https://epdescomplicada.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body>
