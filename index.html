@@ -755,7 +755,7 @@ function renderTopic(t, index, sub){
     return "<section class='topic-panel' data-panel='" + id + "'" + (sub === id ? "" : " hidden") + ">" + html + "</section>";
   }
   if (t.id === "trocadores") {
-    links = nav([["introducao", "Introdução"], ["coeficiente-global", "Coeficiente global de transferência de calor"], ["incrustacao", "Fator de incrustação"], ["mldt", "Média logarítmica das diferenças de temperatura (MLDT)"], ["ntu", "Método da efetividade-NUT"], ["problemas", "Problemas resolvidos"]]);
+    links = nav([["introducao", "Introdução"], ["coeficiente-global", "Coeficiente global de transferência de calor"], ["incrustacao", "Fator de incrustação"], ["chicanas", "Chicanas e desempenho"], ["mldt", "Média logarítmica das diferenças de temperatura (MLDT)"], ["ntu", "Método da efetividade-NUT"], ["problemas", "Problemas resolvidos"], ["referencias", "Referências"]]);
     panels = panel("introducao",
         "<h2>O que são trocadores de calor</h2>" +
         "<p>Os trocadores de calor estão entre os equipamentos mais utilizados na indústria de processos. A função principal é aquecer ou resfriar fluidos, mas eles também aparecem dentro de outras operações, como destilação, evaporação, secagem e pasteurização, nas quais a variação de temperatura é o meio para o processo acontecer.</p>" +
@@ -779,7 +779,18 @@ function renderTopic(t, index, sub){
         "<div class='eq-block'><span class='eq-stack'><span><span class='frac'><span>1</span><span><i>U</i><sub>D</sub></span></span> = <span class='frac'><span>1</span><span><i>U</i></span></span> + <span class='frac'><span><i>A</i></span><span><i>A</i><sub>i</sub></span></span> <i>R</i><sub>D,i</sub> + <span class='frac'><span><i>A</i></span><span><i>A</i><sub>o</sub></span></span> <i>R</i><sub>D,o</sub></span></span></div>" +
         "<p>Para tubos de parede fina, as áreas interna e externa são quase iguais e os dois fatores se combinam em um só:</p>" +
         "<div class='eq-block'><span class='frac'><span>1</span><span><i>U</i><sub>D</sub></span></span> = <span class='frac'><span>1</span><span><i>U</i></span></span> + <i>R</i><sub>D</sub></div>" +
-        "<p><i>U</i><sub>D</sub> é sempre menor que <i>U</i>. Projetar só com o coeficiente do trocador limpo subestima a área necessária e o trocador pode não alcançar as temperaturas desejadas. Valores de <i>R</i><sub>D</sub> para diversos fluidos são tabelados, por exemplo na norma TEMA.</p>") +
+        "<p><i>U</i><sub>D</sub> é sempre menor que <i>U</i>. Projetar só com o coeficiente do trocador limpo subestima a área necessária e o trocador pode não alcançar as temperaturas desejadas. Valores de <i>R</i><sub>D</sub> para diversos fluidos são tabelados, por exemplo na norma TEMA.</p>" +
+        "<h3>A incrustação cresce com o tempo</h3>" +
+        "<p>O valor tabelado é uma fotografia: ele supõe uma resistência final, sem dizer em quanto tempo ela é atingida. Na operação real, o depósito cresce aos poucos e a taxa de crescimento depende das condições do escoamento e da geometria do trocador, como velocidade, temperatura da parede e diâmetro dos tubos. Por isso, dois trocadores para o mesmo serviço térmico podem terminar a campanha com resistências de incrustação diferentes.</p>" +
+        "<p>Modelos de taxa de incrustação tratam esse crescimento ao longo do tempo e permitem projetar já considerando quanto tempo o equipamento deve operar até a limpeza. A pergunta de projeto muda: em vez de apenas escolher um <i>R</i><sub>D</sub> de tabela, passa a importar se o trocador ainda entrega a taxa de calor no fim da campanha e quando a limpeza se paga.</p>" +
+        "<p><b>Leitura complementar:</b> NAKAO, A. et al. Incorporating fouling modeling into shell-and-tube heat exchanger design. <i>Industrial &amp; Engineering Chemistry Research</i>, 2017. O artigo liga um algoritmo de projeto de casco e tubos a uma simulação dinâmica da taxa de incrustação, com exemplos de óleo cru no lado dos tubos.</p>") +
+      panel("chicanas",
+        "<h2>Chicanas e desempenho</h2>" +
+        "<p>No trocador casco e tubos, as chicanas têm duas funções: apoiar o feixe de tubos e dirigir o escoamento do fluido do casco. Ao obrigar o fluido a atravessar o feixe de um lado para o outro, elas aumentam a velocidade e a turbulência junto aos tubos, o que eleva o coeficiente de transferência de calor do lado do casco.</p>" +
+        "<p>Esse ganho tem preço: o caminho mais tortuoso aumenta a queda de pressão e, com ela, o custo de bombeamento. Projetar as chicanas é equilibrar os dois efeitos. Entram nessa conta o tipo de chicana, o corte, o espaçamento entre elas e a orientação em relação aos bocais de entrada e saída.</p>" +
+        "<p>A chicana segmental simples é a mais comum. Alternativas estudadas na literatura procuram melhorar o compromisso entre transferência e queda de pressão: chicanas helicoidais guiam o fluido em espiral ao redor dos tubos, com escoamento mais uniforme e menos zonas mortas; outros desenhos novos, testados experimentalmente, mostraram desempenho global 20% a 30% maior que o da chicana segmental nas mesmas condições.</p>" +
+        "<p>Combinações também importam: chicana helicoidal com tubos aletados aumentou o número de Nusselt do lado do casco em 90% a 130%, com aumento de apenas cerca de 10% no número de Euler, ligado à queda de pressão. Ou seja, o ganho de transferência pode ser muito maior que o custo hidráulico, quando a geometria é bem escolhida.</p>" +
+        "<p><b>Leituras complementares:</b> WANG, Y. et al. Experimental investigation of shell-and-tube heat exchanger with a new type of baffles. <i>Heat and Mass Transfer</i>, 2011. ZHANG, Z. et al. Experimental study of shell-side heat transfer coefficient and pressure drop for an integrally helical baffled heat exchanger combined with different enhanced tubes. <i>Industrial &amp; Engineering Chemistry Research</i>, 2009. HE, L.; LI, P. Numerical investigation on double tube-pass shell-and-tube heat exchangers with different baffle configurations. <i>Applied Thermal Engineering</i>, 2018.</p>") +
       panel("problemas",
         "<div class='topic-grid'>" +
           "<div><h2>Relação central</h2><span class='eq'>" + t.eq + "</span>" +
@@ -788,7 +799,15 @@ function renderTopic(t, index, sub){
             t.passos.map(function(p){ return "<li>" + p + "</li>"; }).join("") +
           "</ol></div>" +
         "</div>") +
-      "<div id='hxExtra'>" + (t.extra || "") + "</div>";
+      panel("referencias",
+        "<h2>Referências</h2>" +
+        "<p>INCROPERA, F. P. et al. <i>Fundamentos de Transferência de Calor e de Massa</i>. Capítulo de trocadores de calor: coeficiente global, média logarítmica das diferenças de temperatura e método da efetividade-NUT.</p>" +
+        "<p>ÇENGEL, Y. A.; GHAJAR, A. J. <i>Transferência de Calor e Massa: uma abordagem prática</i>. Capítulo de trocadores de calor: exemplos resolvidos e aplicações.</p>" +
+        "<p>NAKAO, A.; VALDMAN, A.; COSTA, A. L. H.; BAGAJEWICZ, M. J.; QUEIROZ, E. M. Incorporating fouling modeling into shell-and-tube heat exchanger design. <i>Industrial &amp; Engineering Chemistry Research</i>, 2017.</p>" +
+        "<p>WANG, Y.; LIU, Z.; HUANG, S.; LIU, W.; LI, W. Experimental investigation of shell-and-tube heat exchanger with a new type of baffles. <i>Heat and Mass Transfer</i>, v. 47, p. 833-839, 2011.</p>" +
+        "<p>ZHANG, Z.; WU, C.; FANG, X.; GAO, X.; WANG, Z. Experimental study of shell-side heat transfer coefficient and pressure drop for an integrally helical baffled heat exchanger combined with different enhanced tubes. <i>Industrial &amp; Engineering Chemistry Research</i>, v. 48, p. 4040-4044, 2009.</p>" +
+        "<p>HE, L.; LI, P. Numerical investigation on double tube-pass shell-and-tube heat exchangers with different baffle configurations. <i>Applied Thermal Engineering</i>, v. 143, p. 561-569, 2018.</p>") +
+      "<div id='hxExtra'> + (t.extra || "") + "</div>";
   } else {
     links = nav([["introducao", "Introdução"], ["relacao", "Relação central"], ["ordem", "Ordem de estudo"]]);
     panels =
