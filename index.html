@@ -336,8 +336,10 @@ footer.site{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut
         <h1>Estude engenharia de processos <span class="u">por tema</span>.</h1>
         <div class="rule" aria-hidden="true"><i class="g"></i><span class="g"></span><i class="g"></i><i class="r"></i><span class="r"></span><i class="r"></i></div>
         <p class="lead">Cada tema tem a sua página, com os vídeos do canal na sequência em que foram pensados e o conceito central.</p>
-        <div class="actions">
-          <a class="btn primary" href="#temas">Escolher uma área</a>
+        <div class="actions" style="flex-wrap:wrap">
+          <a class="btn primary" href="#/operacoes-unitarias">Operações Unitárias</a>
+          <span class="btn" aria-disabled="true">Fenômenos de Transporte (em breve)</span>
+          <span class="btn" aria-disabled="true">Termodinâmica (em breve)</span>
         </div>
       </div>
       <figure>
@@ -765,6 +767,24 @@ function renderTopic(t, index, sub){
       panel("coeficiente-global",
         "<h2>Coeficiente global de transferência de calor</h2>" +
         "<p>Em um trocador de contato indireto, o calor atravessa três resistências térmicas em série: a convecção do fluido quente até a parede, a condução na parede metálica e a convecção da parede até o fluido frio. A resistência é a razão entre o potencial motriz, a diferença de temperatura, e a taxa de transferência de calor, como no circuito elétrico a resistência é a razão entre a diferença de potencial e a corrente.</p>" +
+        "<figure style='margin:16px auto;max-width:560px'><svg viewBox='0 0 560 330' width='100%' role='img' aria-label='Resistências térmicas em um tubo duplo' style='background:#fff;border:1px solid #d8dee6;border-radius:12px'>" +
+"<circle cx='170' cy='140' r='105' fill='#dbeafe' stroke='#64748b' stroke-width='3'/>" +
+"<circle cx='170' cy='140' r='62' fill='#94a3b8' stroke='#475569' stroke-width='2'/>" +
+"<circle cx='170' cy='140' r='48' fill='#fecaca' stroke='#b91c1c' stroke-width='2'/>" +
+"<text x='170' y='135' text-anchor='middle' font-size='17' fill='#7f1d1d'>Fluido quente</text><text x='170' y='158' text-anchor='middle' font-size='16' font-style='italic' fill='#7f1d1d'>Tq</text>" +
+"<text x='170' y='62' text-anchor='middle' font-size='17' fill='#1e3a8a'>Fluido frio, Tf</text>" +
+"<text x='248' y='205' font-size='15' fill='#334155'>Parede do tubo</text>" +
+"<defs><marker id='setaQ' markerWidth='8' markerHeight='8' refX='7' refY='4' orient='auto'><path d='M0,0 L8,4 L0,8 z' fill='#dc2626'/></marker></defs>" +
+"<line x1='205' y1='105' x2='268' y2='62' stroke='#dc2626' stroke-width='4' marker-end='url(#setaQ)'/>" +
+"<text x='285' y='58' font-size='16' font-style='italic' fill='#b91c1c'>q</text>" +
+"<text x='330' y='88' font-size='16' fill='#334155'>Convecção interna</text><text x='330' y='112' font-size='15' font-style='italic' fill='#334155'>Ri = 1/(hi Ai)</text>" +
+"<text x='330' y='148' font-size='16' fill='#334155'>Condução na parede</text><text x='330' y='172' font-size='15' font-style='italic' fill='#334155'>Rw = ln(Do/Di)/(2π kw L)</text>" +
+"<text x='330' y='208' font-size='16' fill='#334155'>Convecção externa</text><text x='330' y='232' font-size='15' font-style='italic' fill='#334155'>Ro = 1/(ho Ao)</text>" +
+"<text x='55' y='292' font-size='16' font-style='italic'>Tq</text><polyline points='85,288 120,288 128,278 140,298 152,278 164,298 172,288 205,288' fill='none' stroke='#334155' stroke-width='2'/><text x='125' y='318' font-size='15' font-style='italic'>Ri</text>" +
+"<polyline points='205,288 240,288 248,278 260,298 272,278 284,298 292,288 325,288' fill='none' stroke='#334155' stroke-width='2'/><text x='245' y='318' font-size='15' font-style='italic'>Rw</text>" +
+"<polyline points='325,288 360,288 368,278 380,298 392,278 404,298 412,288 450,288' fill='none' stroke='#334155' stroke-width='2'/><text x='365' y='318' font-size='15' font-style='italic'>Ro</text>" +
+"<text x='460' y='292' font-size='16' font-style='italic'>Tf</text>" +
+"</svg><figcaption style='font-size:.92rem;color:#475569;margin-top:8px'>Resistências térmicas em um tubo duplo, com o fluido quente no tubo interno e o fluido frio na região anular. As três resistências atuam em série. Figura elaborada a partir da apostila do canal.</figcaption></figure>" +
         "<div class='eq-block'><span class='eq-stack'><span><i>q</i> = <span class='frac'><span><i>T</i><sub>q</sub> − <i>T</i><sub>f</sub></span><span>Σ<i>R</i></span></span></span><span>Σ<i>R</i> = <i>R</i><sub>i</sub> + <i>R</i><sub>w</sub> + <i>R</i><sub>o</sub></span></span></div>" +
         "<p>Como os coeficientes convectivos são difíceis de determinar com exatidão, reúne-se o conjunto no coeficiente global de transferência de calor, <i>U</i>:</p>" +
         "<div class='eq-block'><i>q</i> = <i>U</i> <i>A</i> Δ<i>T</i></div>" +
