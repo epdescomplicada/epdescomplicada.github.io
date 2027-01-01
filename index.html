@@ -135,6 +135,9 @@ section{padding-block:36px}
 .eq-block{background:var(--chip);border-radius:12px;padding:14px 10px;text-align:center;
   font-size:1.08rem;line-height:1.5}
 .eq-block + .eq-block{margin-top:10px}
+.eq-numbered{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px}
+.eq-num{color:var(--muted);font-size:.92rem}
+@media (max-width:640px){.eq-numbered{font-size:.98rem;padding:14px 8px;gap:6px}.eq-num{font-size:.86rem}}
 .eq-stack{display:inline-grid;gap:6px;text-align:left}
 .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .16em}
 .frac>span{padding:0 .38em;line-height:1.3;white-space:nowrap}
@@ -837,7 +840,9 @@ function renderTopic(t, index, sub){
         "<div class='eq-block'><span class=var>q</span> = <span class=var>U</span> <span class=var>A</span> Δ<span class=var>T</span></div>" +
         "<p>Esta relação vale para uma seção do trocador. Para o equipamento inteiro, Δ<span class=var>T</span> é a média logarítmica das diferenças de temperatura, apresentada na aba 5.</p>" +
         "<p>Para um tubo, a soma das resistências é:</p>" +
-        "<div class='eq-block'><span class='eq-stack'><span>Σ<span class=var>R</span> = <span class='frac'><span>1</span><span><span class=var>h</span><sub>i</sub> <span class=var>A</span><sub>i</sub></span></span> + <span class='frac'><span>ln(<span class=var>D</span><sub>o</sub>/<span class=var>D</span><sub>i</sub>)</span><span>2π <span class=var>k</span><sub>w</sub> <span class=var>L</span></span></span> + <span class='frac'><span>1</span><span><span class=var>h</span><sub>o</sub> <span class=var>A</span><sub>o</sub></span></span></span><span><span class='frac'><span>1</span><span><span class=var>U</span> <span class=var>A</span></span></span> = Σ<span class=var>R</span></span></span></div>" +
+        "<div class='eq-block eq-numbered'><span>Σ<span class=var>R</span> = <span class='frac'><span>1</span><span><span class=var>h</span><sub>i</sub> <span class=var>A</span><sub>i</sub></span></span> + <span class='frac'><span>ln(<span class=var>D</span><sub>o</sub>/<span class=var>D</span><sub>i</sub>)</span><span>2π <span class=var>k</span><sub>w</sub> <span class=var>L</span></span></span> + <span class='frac'><span>1</span><span><span class=var>h</span><sub>o</sub> <span class=var>A</span><sub>o</sub></span></span></span><span class='eq-num'>(1)</span></div>" +
+        "<p>que pode ser reescrita em termos do coeficiente global de transferência de calor (<span class=var>U</span>):</p>" +
+        "<div class='eq-block eq-numbered'><span><span class='frac'><span>1</span><span><span class=var>U</span> <span class=var>A</span></span></span> = Σ<span class=var>R</span></span><span class='eq-num'>(2)</span></div>" +
         "<p><span class=var>h</span><sub>i</sub> e <span class=var>h</span><sub>o</sub> são os coeficientes convectivos interno e externo, <span class=var>k</span><sub>w</sub> é a condutividade térmica do material da parede, <span class=var>D</span><sub>i</sub> e <span class=var>D</span><sub>o</sub> são os diâmetros interno e externo, <span class=var>L</span> é o comprimento do tubo e <span class=var>A</span><sub>i</sub> e <span class=var>A</span><sub>o</sub> são as áreas interna e externa.</p>" +
         "<p>Cuidado com a área de referência: <span class=var>U</span><sub>i</sub>, referido à área interna, e <span class=var>U</span><sub>o</sub>, referido à área externa, representam a mesma grandeza física, pois <span class=var>U</span><sub>i</sub> <span class=var>A</span><sub>i</sub> = <span class=var>U</span><sub>o</sub> <span class=var>A</span><sub>o</sub> = 1/Σ<span class=var>R</span>, mas têm valores numéricos diferentes quando as áreas diferem. Ao comparar valores de <span class=var>U</span>, verifique a qual área eles se referem. Com parede fina, as áreas são quase iguais e a distinção perde importância.</p>") +
       panel("incrustacao",
