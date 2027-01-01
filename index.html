@@ -735,6 +735,7 @@ function renderArea(){
 /* pagina de um tema */
 var topicView = document.getElementById("topicView");
 function renderTopic(t, index, sub){
+  if (!sub) sub = t.id === "trocadores" ? "mldt" : "introducao";
   var prev = TEMAS[index - 1], next = TEMAS[index + 1];
   var links, panels;
   function nav(items){
@@ -931,7 +932,7 @@ route();
 (function(){
  function apply(){
   var parts=(location.hash||'').replace(/^#\/?/,'').split('/').filter(Boolean);
-  var sub=parts[0]==='destilacao' ? (parts[1]||'') : '';
+  var sub=parts[0]==='destilacao' ? (parts[1]||'introducao') : '';
   if(parts[0]==='internos'||parts[0]==='ferramenta') sub=parts[0];
   var intro=document.getElementById('destIntro'), met=document.getElementById('metodos'), int=document.getElementById('internos'), refs=document.getElementById('destReferencias');
   if(!met) return;
