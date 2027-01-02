@@ -312,6 +312,17 @@ footer.site{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut
 .eq,.eq *,.eq-block,.eq-block *,.var,sub,sup,svg .var,svg .var text,svg .var tspan{font-family:'Cambria Math',Cambria,serif;font-style:normal}svg text,svg tspan{font-style:normal}i.termo{font-style:italic}
 .topic-panel h2{margin-top:6px}.subnav{margin-bottom:10px}#metodos,#internos{padding-top:14px}#metodos .sec-head,#internos .sec-head{margin-top:10px}.topic-panel ul{color:var(--muted);line-height:1.55}
 
+/* Números sempre em Cambria Math, sem itálico, em todo o site.
+   A fonte EPD Numeros só cobre dígitos e ordinais (unicode-range);
+   as letras continuam nas fontes atuais (Public Sans, Archivo, IBM Plex Mono). */
+@font-face{font-family:'EPD Numeros';src:local('Cambria Math'),local('Cambria Math Regular'),local(Cambria);font-style:normal;font-weight:100 900;unicode-range:U+0030-0039,U+00AA,U+00BA,U+00B9,U+00B2,U+00B3,U+2070-2079,U+2080-2089,U+0370-03FF,U+2206,U+2211,U+03D5}
+body{font-family:'EPD Numeros',"Public Sans",system-ui,sans-serif}
+h1,h2,h3,h4,h5,h6,.brand,.dir-row .arrow,th,.mldt-video-heading,.mldt-video-copy h5{font-family:'EPD Numeros',"Archivo",sans-serif}
+.menu-panel a span,.dir-row .n,.steps li::before,.readout{font-family:'EPD Numeros',"IBM Plex Mono",monospace}
+.hx-svg text,svg text,svg tspan{font-family:'EPD Numeros',"Public Sans",system-ui,sans-serif}
+input,select,textarea,button{font-family:'EPD Numeros',"Public Sans",system-ui,sans-serif}
+::marker{font-family:'EPD Numeros',"Public Sans",system-ui,sans-serif}
+
 /* Todas as equações centralizadas: numeradas, empilhadas, exemplos e relação central */
 .eq-block{text-align:center;box-sizing:border-box;max-width:100%}
 .eq-block>span{text-align:center;min-width:0}
@@ -368,7 +379,7 @@ footer.site{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut
 <p>Para dimensionar um trocador de calor, a média logarítmica das diferenças de temperatura (em inglês, <i class=termo>LMTD</i>, de <i class=termo>log mean temperature difference</i>) é a média correta para usar com a taxa de calor. A média aritmética só serve como aproximação, e apenas quando as diferenças nas duas extremidades são próximas.</p></div>
 
 <nav class="mldt-nav" style="display:flex;flex-wrap:wrap;gap:8px;margin:14px 0">
-<a href="#mldt-1">O que é</a><a href="#mldt-2">Um passe</a><a href="#mldt-3">Mais passes</a><a href="#mldt-4">Fator F</a><a href="#mldt-5">Exemplo</a><a href="#mldt-6">Média aritmética</a><a href="#mldt-7">Referências</a></nav><h3 id="mldt-1">O que é a média logarítmica das diferenças de temperatura</h3>
+<a href="#mldt-1">O que é</a><a href="#mldt-2">Um passe</a><a href="#mldt-3">Mais passes</a><a href="#mldt-4">Fator <span class="var">F</span></a><a href="#mldt-5">Exemplo</a><a href="#mldt-6">Média aritmética</a><a href="#mldt-7">Referências</a></nav><h3 id="mldt-1">O que é a média logarítmica das diferenças de temperatura</h3>
 <p>Por que não usar simplesmente a média aritmética das diferenças de temperatura? Porque a diferença entre as correntes varia ao longo do trocador, em geral de forma exponencial. A exceção é a contracorrente com taxas de capacidade térmica iguais, em que ela permanece constante. Onde a diferença é grande, a troca é mais intensa e a diferença diminui mais rápido. Onde é pequena, a queda é lenta. A diferença média que efetivamente promove a troca de calor fica abaixo da média aritmética das diferenças nas extremidades do equipamento:</p>
 <div class="eq-block eq-numbered"><span>Δ<span class=var>T</span><sub>ml</sub> = <span class="frac"><span>Δ<span class=var>T</span><sub>1</sub> − Δ<span class=var>T</span><sub>2</sub></span><span>ln(Δ<span class=var>T</span><sub>1</sub>/Δ<span class=var>T</span><sub>2</sub>)</span></span></span><span class="eq-num">(10)</span></div>
 <p>Δ<span class=var>T</span><sub>1</sub> e Δ<span class=var>T</span><sub>2</sub> são as diferenças entre o fluido quente e o frio em cada extremidade. Em contracorrente e em paralelo:</p>
@@ -379,7 +390,7 @@ footer.site{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut
 <table><tr><th>Arranjo</th><th>Δ<span class=var>T</span><sub>1</sub></th><th>Δ<span class=var>T</span><sub>2</sub></th></tr>
 <tr><td>Contracorrente</td><td><span class=var>T</span><sub>q,ent</sub> − <span class=var>T</span><sub>f,sai</sub></td><td><span class=var>T</span><sub>q,sai</sub> − <span class=var>T</span><sub>f,ent</sub></td></tr>
 <tr><td>Paralelo</td><td><span class=var>T</span><sub>q,ent</sub> − <span class=var>T</span><sub>f,ent</sub></td><td><span class=var>T</span><sub>q,sai</sub> − <span class=var>T</span><sub>f,sai</sub></td></tr></table>
-<p>Os subscritos q e f indicam fluido quente e fluido frio. A ordem de Δ<span class=var>T</span><sub>1</sub> e Δ<span class=var>T</span><sub>2</sub> não altera o resultado.</p>
+<p>Os subscritos <span class="var">q</span> e <span class="var">f</span> indicam fluido quente e fluido frio. A ordem de Δ<span class=var>T</span><sub>1</sub> e Δ<span class=var>T</span><sub>2</sub> não altera o resultado.</p>
 <p><b>Hipóteses:</b> regime permanente, <span class=var>U</span> constante, calor específico e vazão constantes, perdas para o ambiente desprezíveis e condução na direção do escoamento desprezível. O trocador 1-1 é uma idealização da contracorrente, ou do paralelo, pura.</p>
 <p><b>Caso limite:</b> se Δ<span class=var>T</span><sub>1</sub> = Δ<span class=var>T</span><sub>2</sub>, a fórmula resulta em 0/0 e o limite é o próprio valor comum: Δ<span class=var>T</span><sub>ml</sub> = Δ<span class=var>T</span><sub>1</sub> = Δ<span class=var>T</span><sub>2</sub>.</p>
 
